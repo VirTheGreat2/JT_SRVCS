@@ -116,7 +116,7 @@ export default function HomeShowcase() {
               duration: 0.45 * motionCfg.durationScale,
               ease: LUXURY_EASE,
             }}
-            className="flex flex-wrap items-center justify-between gap-4 pb-6 sm:pb-8"
+            className="hidden sm:flex flex-wrap items-center justify-between gap-4 pb-6 sm:pb-8"
           >
             <div className="flex flex-wrap items-center gap-3 text-[11px] sm:text-xs font-medium tracking-[0.18em] uppercase text-zinc-400">
               <span className="text-zinc-200 font-semibold">
@@ -137,7 +137,7 @@ export default function HomeShowcase() {
             </a>
           </motion.div>
 
-          <ExpandingRule immediate delay={0.08} className="bg-zinc-800 mb-8 sm:mb-12" />
+          <ExpandingRule immediate delay={0.08} className="hidden sm:block bg-zinc-800 mb-8 sm:mb-12" />
 
           {/* Split Editorial Composition */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-stretch">

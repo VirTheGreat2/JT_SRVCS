@@ -106,7 +106,7 @@ export default function BookingForm({
   };
 
   const inputBase =
-    "w-full px-3.5 py-2.5 min-h-11 text-base sm:text-sm border rounded-md bg-white text-zinc-950 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-zinc-950/15 focus:border-zinc-950";
+    "w-full px-4 py-3 min-h-12 text-base border border-zinc-400 rounded-md bg-white text-zinc-950 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-zinc-950/20 focus:border-zinc-950";
 
   return (
     <AnimatePresence mode="wait">
@@ -219,24 +219,24 @@ export default function BookingForm({
           transition={{ duration: 0.24, ease: LUXURY_EASE }}
           onSubmit={handleSubmit}
           noValidate
-          className="bg-white border border-zinc-200 p-5 sm:p-8 space-y-8"
+          className="bg-white border border-zinc-300 p-5 sm:p-8 space-y-8 shadow-sm"
         >
           {/* Header + Progress Indicator */}
-          <div className="space-y-4 pb-5 border-b border-zinc-200">
+          <div className="space-y-4 pb-5 border-b-2 border-zinc-300">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-zinc-950">
                   Booking &amp; Quote Request Form
                 </h2>
-                <p className="text-xs sm:text-sm text-zinc-600 mt-1">
+                <p className="text-xs sm:text-sm text-zinc-800 font-medium mt-1">
                   All vehicle bookings include a professional driver. Complete
                   your trip details below to receive a customized quote.
                 </p>
               </div>
 
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-700 shrink-0">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-900 shrink-0">
                 <ShieldCheck
-                  className="w-4 h-4 text-zinc-900"
+                  className="w-4 h-4 text-zinc-950"
                   aria-hidden="true"
                 />
                 <span>With Professional Driver</span>
@@ -245,13 +245,13 @@ export default function BookingForm({
 
             {/* Clean Step Completion Bar */}
             <div className="space-y-2 pt-1">
-              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-zinc-500">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-700">
                 <div className="flex items-center gap-3">
                   <span
                     className={
                       progress.sectionsReady.contact
-                        ? "font-semibold text-zinc-950"
-                        : ""
+                        ? "font-bold text-zinc-950"
+                        : "font-semibold text-zinc-700"
                     }
                   >
                     01. Contact
@@ -260,8 +260,8 @@ export default function BookingForm({
                   <span
                     className={
                       progress.sectionsReady.selection
-                        ? "font-semibold text-zinc-950"
-                        : ""
+                        ? "font-bold text-zinc-950"
+                        : "font-semibold text-zinc-700"
                     }
                   >
                     02. Vehicle &amp; Trip
@@ -270,14 +270,14 @@ export default function BookingForm({
                   <span
                     className={
                       progress.sectionsReady.itinerary
-                        ? "font-semibold text-zinc-950"
-                        : ""
+                        ? "font-bold text-zinc-950"
+                        : "font-semibold text-zinc-700"
                     }
                   >
                     03. Schedule &amp; Route
                   </span>
                 </div>
-                <span className="font-mono-tabular text-zinc-700 font-medium">
+                <span className="font-mono-tabular text-zinc-950 font-semibold">
                   {progress.completedCount}/{progress.totalRequired} required
                 </span>
               </div>
@@ -320,14 +320,14 @@ export default function BookingForm({
 
           {/* 01. Passenger Contact Details */}
           <fieldset className="space-y-4">
-            <legend className="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">
+            <legend className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-950 bg-white pr-2">
               01. Passenger Contact Details
             </legend>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               <div className="space-y-1.5">
                 <label
                   htmlFor="booking-fullName"
-                  className="block text-xs font-semibold text-zinc-900"
+                  className="block text-xs font-bold text-zinc-950"
                 >
                   Full Name <span className="text-red-700">*</span>
                 </label>
@@ -343,18 +343,18 @@ export default function BookingForm({
                   className={`${inputBase} ${
                     errors.fullName
                       ? "border-red-600 focus:border-red-700 focus:ring-red-200"
-                      : "border-zinc-300"
+                      : "border-zinc-400"
                   }`}
                 />
                 {errors.fullName && (
-                  <p className="text-xs text-red-700">{errors.fullName}</p>
+                  <p className="text-xs text-red-700 font-medium">{errors.fullName}</p>
                 )}
               </div>
 
               <div className="space-y-1.5">
                 <label
                   htmlFor="booking-contactNumber"
-                  className="block text-xs font-semibold text-zinc-900"
+                  className="block text-xs font-bold text-zinc-950"
                 >
                   Contact Number <span className="text-red-700">*</span>
                 </label>
@@ -370,18 +370,18 @@ export default function BookingForm({
                   className={`${inputBase} font-mono-tabular ${
                     errors.contactNumber
                       ? "border-red-600 focus:border-red-700 focus:ring-red-200"
-                      : "border-zinc-300"
+                      : "border-zinc-400"
                   }`}
                 />
                 {errors.contactNumber && (
-                  <p className="text-xs text-red-700">{errors.contactNumber}</p>
+                  <p className="text-xs text-red-700 font-medium">{errors.contactNumber}</p>
                 )}
               </div>
 
               <div className="space-y-1.5">
                 <label
                   htmlFor="booking-email"
-                  className="block text-xs font-semibold text-zinc-900"
+                  className="block text-xs font-bold text-zinc-950"
                 >
                   Email Address <span className="text-red-700">*</span>
                 </label>
@@ -397,26 +397,26 @@ export default function BookingForm({
                   className={`${inputBase} ${
                     errors.email
                       ? "border-red-600 focus:border-red-700 focus:ring-red-200"
-                      : "border-zinc-300"
+                      : "border-zinc-400"
                   }`}
                 />
                 {errors.email && (
-                  <p className="text-xs text-red-700">{errors.email}</p>
+                  <p className="text-xs text-red-700 font-medium">{errors.email}</p>
                 )}
               </div>
             </div>
           </fieldset>
 
           {/* 02. Vehicle, Trip Type, Passengers */}
-          <fieldset className="space-y-4 pt-6 border-t border-zinc-200">
-            <legend className="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">
+          <fieldset className="space-y-4 pt-6 border-t-2 border-zinc-300">
+            <legend className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-950 bg-white px-2">
               02. Vehicle Category &amp; Trip Type
             </legend>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               <div className="space-y-1.5">
                 <label
                   htmlFor="booking-vehicleCategory"
-                  className="block text-xs font-semibold text-zinc-900"
+                  className="block text-xs font-bold text-zinc-950"
                 >
                   Preferred Vehicle Category{" "}
                   <span className="text-red-700">*</span>
@@ -432,7 +432,7 @@ export default function BookingForm({
                   className={`${inputBase} ${
                     errors.vehicleCategory
                       ? "border-red-600 focus:border-red-700 focus:ring-red-200"
-                      : "border-zinc-300"
+                      : "border-zinc-400"
                   }`}
                 >
                   <option value="">Select vehicle category</option>
@@ -443,7 +443,7 @@ export default function BookingForm({
                   ))}
                 </select>
                 {errors.vehicleCategory && (
-                  <p className="text-xs text-red-700">
+                  <p className="text-xs text-red-700 font-medium">
                     {errors.vehicleCategory}
                   </p>
                 )}
@@ -452,7 +452,7 @@ export default function BookingForm({
               <div className="space-y-1.5">
                 <label
                   htmlFor="booking-tripType"
-                  className="block text-xs font-semibold text-zinc-900"
+                  className="block text-xs font-bold text-zinc-950"
                 >
                   Type of Trip <span className="text-red-700">*</span>
                 </label>
@@ -465,7 +465,7 @@ export default function BookingForm({
                   className={`${inputBase} ${
                     errors.tripType
                       ? "border-red-600 focus:border-red-700 focus:ring-red-200"
-                      : "border-zinc-300"
+                      : "border-zinc-400"
                   }`}
                 >
                   <option value="">Select type of trip</option>
@@ -476,14 +476,14 @@ export default function BookingForm({
                   ))}
                 </select>
                 {errors.tripType && (
-                  <p className="text-xs text-red-700">{errors.tripType}</p>
+                  <p className="text-xs text-red-700 font-medium">{errors.tripType}</p>
                 )}
               </div>
 
               <div className="space-y-1.5">
                 <label
                   htmlFor="booking-passengers"
-                  className="block text-xs font-semibold text-zinc-900"
+                  className="block text-xs font-bold text-zinc-950"
                 >
                   Number of Passengers <span className="text-red-700">*</span>
                 </label>
@@ -499,26 +499,26 @@ export default function BookingForm({
                   className={`${inputBase} font-mono-tabular ${
                     errors.passengers
                       ? "border-red-600 focus:border-red-700 focus:ring-red-200"
-                      : "border-zinc-300"
+                      : "border-zinc-400"
                   }`}
                 />
                 {errors.passengers && (
-                  <p className="text-xs text-red-700">{errors.passengers}</p>
+                  <p className="text-xs text-red-700 font-medium">{errors.passengers}</p>
                 )}
               </div>
             </div>
           </fieldset>
 
           {/* 03. Schedule, Route & Additional Instructions */}
-          <fieldset className="space-y-5 pt-6 border-t border-zinc-200">
-            <legend className="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">
+          <fieldset className="space-y-5 pt-6 border-t-2 border-zinc-300">
+            <legend className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-950 bg-white px-2">
               03. Schedule, Route &amp; Instructions
             </legend>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div className="space-y-1.5">
                 <label
                   htmlFor="booking-travelDate"
-                  className="block text-xs font-semibold text-zinc-900"
+                  className="block text-xs font-bold text-zinc-950"
                 >
                   Travel Date <span className="text-red-700">*</span>
                 </label>
@@ -533,18 +533,18 @@ export default function BookingForm({
                   className={`${inputBase} font-mono-tabular ${
                     errors.travelDate
                       ? "border-red-600 focus:border-red-700 focus:ring-red-200"
-                      : "border-zinc-300"
+                      : "border-zinc-400"
                   }`}
                 />
                 {errors.travelDate && (
-                  <p className="text-xs text-red-700">{errors.travelDate}</p>
+                  <p className="text-xs text-red-700 font-medium">{errors.travelDate}</p>
                 )}
               </div>
 
               <div className="space-y-1.5">
                 <label
                   htmlFor="booking-pickupTime"
-                  className="block text-xs font-semibold text-zinc-900"
+                  className="block text-xs font-bold text-zinc-950"
                 >
                   Preferred Pick-Up Time <span className="text-red-700">*</span>
                 </label>
@@ -558,18 +558,18 @@ export default function BookingForm({
                   className={`${inputBase} font-mono-tabular ${
                     errors.pickupTime
                       ? "border-red-600 focus:border-red-700 focus:ring-red-200"
-                      : "border-zinc-300"
+                      : "border-zinc-400"
                   }`}
                 />
                 {errors.pickupTime && (
-                  <p className="text-xs text-red-700">{errors.pickupTime}</p>
+                  <p className="text-xs text-red-700 font-medium">{errors.pickupTime}</p>
                 )}
               </div>
 
               <div className="space-y-1.5">
                 <label
                   htmlFor="booking-pickupLocation"
-                  className="block text-xs font-semibold text-zinc-900"
+                  className="block text-xs font-bold text-zinc-950"
                 >
                   Pick-Up Location <span className="text-red-700">*</span>
                 </label>
@@ -586,11 +586,11 @@ export default function BookingForm({
                   className={`${inputBase} ${
                     errors.pickupLocation
                       ? "border-red-600 focus:border-red-700 focus:ring-red-200"
-                      : "border-zinc-300"
+                      : "border-zinc-400"
                   }`}
                 />
                 {errors.pickupLocation && (
-                  <p className="text-xs text-red-700">
+                  <p className="text-xs text-red-700 font-medium">
                     {errors.pickupLocation}
                   </p>
                 )}
@@ -599,7 +599,7 @@ export default function BookingForm({
               <div className="space-y-1.5">
                 <label
                   htmlFor="booking-destination"
-                  className="block text-xs font-semibold text-zinc-900"
+                  className="block text-xs font-bold text-zinc-950"
                 >
                   Destination / Drop-Off Location{" "}
                   <span className="text-red-700">*</span>
@@ -615,11 +615,11 @@ export default function BookingForm({
                   className={`${inputBase} ${
                     errors.destination
                       ? "border-red-600 focus:border-red-700 focus:ring-red-200"
-                      : "border-zinc-300"
+                      : "border-zinc-400"
                   }`}
                 />
                 {errors.destination && (
-                  <p className="text-xs text-red-700">{errors.destination}</p>
+                  <p className="text-xs text-red-700 font-medium">{errors.destination}</p>
                 )}
               </div>
             </div>
@@ -628,7 +628,7 @@ export default function BookingForm({
             <div className="space-y-1.5">
               <label
                 htmlFor="booking-additionalRequests"
-                className="block text-xs font-semibold text-zinc-900"
+                className="block text-xs font-bold text-zinc-950"
               >
                 Additional Requests / Instructions
               </label>
@@ -641,7 +641,7 @@ export default function BookingForm({
                 onChange={(e) =>
                   updateField("additionalRequests", e.target.value)
                 }
-                className="w-full px-3.5 py-2.5 text-base sm:text-sm border border-zinc-300 rounded-md bg-white text-zinc-950 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-zinc-950/15 focus:border-zinc-950"
+                className="w-full px-4 py-3 min-h-28 text-base border border-zinc-400 rounded-md bg-white text-zinc-950 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-zinc-950/20 focus:border-zinc-950"
               />
             </div>
           </fieldset>
