@@ -1,7 +1,11 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Manrope:wght@200..800&display=swap');
 
 :root {
+  --font-dm-sans: 'DM Sans', sans-serif;
+  --font-manrope: 'Manrope', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
   --jt-black: #09090b;
   --jt-charcoal: #18181b;
   --jt-graphite: #27272a;
@@ -9,8 +13,8 @@
   --jt-line: #e4e4e7;
   --jt-surface: #fafafa;
   --jt-white: #ffffff;
-  --sans: var(--font-dm-sans), "DM Sans", Arial, sans-serif;
-  --display: var(--font-manrope), "Manrope", var(--font-dm-sans), "DM Sans", sans-serif;
+  --sans: var(--font-dm-sans), Arial, sans-serif;
+  --display: var(--font-manrope), var(--font-dm-sans), sans-serif;
 }
 
 @layer base {
@@ -100,5 +104,17 @@
   .editorial-link::after {
     transition: none;
   }
+}
+
+/* Hide Next.js dev portal & dev indicator overlay in dev mode */
+nextjs-portal,
+[data-nextjs-toast],
+[data-nextjs-dialog-overlay],
+#next-dev-indicator,
+div[class*="nextjs-portal"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 

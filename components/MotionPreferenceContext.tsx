@@ -104,10 +104,10 @@ export function MotionPreferenceProvider({
         );
         return parseStoredMotionMode(stored);
       } catch {
-        return "system";
+        return "full";
       }
     },
-    (): MotionPreferenceMode => "system"
+    (): MotionPreferenceMode => "full"
   );
 
   const mode = explicitMode ?? storedMode;

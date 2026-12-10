@@ -90,20 +90,21 @@ test("booking summary and links contain Juan Transport details and form fields",
 
 test("fleet category filtering returns accurate entries and counts", () => {
   const all = filterFleetEntries("All Vehicles");
-  assert.equal(all.length, 9);
+  assert.equal(all.length, 10);
 
   const vans = filterFleetEntries("Van");
   assert.equal(vans.length, 2);
   assert.ok(vans.some((v) => v.name === "Toyota Grandia Tourer"));
 
   const vipVans = filterFleetEntries("VIP Van");
-  assert.equal(vipVans.length, 2);
+  assert.equal(vipVans.length, 3);
   assert.ok(vipVans.some((v) => v.name === "Toyota Alphard Executive Lounge"));
+  assert.ok(vipVans.some((v) => v.name === "Toyota Hiace Super Grandia Elite"));
 
   const counts = getCategoryCounts();
   assert.equal(counts.Sedan, 1);
   assert.equal(counts.MPV, 1);
-  assert.equal(counts["Premium/VIP"], 1);
+  assert.equal(counts["Premium/VIP"], 2);
   assert.equal(counts.Coaster, 1);
   assert.equal(counts.Bus, 1);
 });

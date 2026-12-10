@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { DM_Sans, JetBrains_Mono, Manrope } from "next/font/google";
 import { MotionPreferenceProvider } from "@/components/MotionPreferenceContext";
 import "./globals.css";
 import { BUSINESS_INFO } from "@/lib/data/business";
@@ -9,27 +8,6 @@ import { NavigationProvider } from "@/components/NavigationContext";
 import AppExperience from "@/components/AppExperience";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-dm-sans",
-  display: "swap",
-});
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-  variable: "--font-manrope",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-mono",
-  display: "swap",
-});
 
 const siteUrl = process.env.APP_URL || "https://juantransportph.vercel.app";
 
@@ -107,10 +85,7 @@ export default function RootLayout({
   };
 
   return (
-    <html
-      lang="en"
-      className={`${dmSans.variable} ${manrope.variable} ${jetbrainsMono.variable}`}
-    >
+    <html lang="en">
       <body className="min-h-screen flex flex-col bg-white text-zinc-950 antialiased">
         <script
           type="application/ld+json"

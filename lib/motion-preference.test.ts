@@ -6,13 +6,13 @@ import {
   resolveReducedMotion,
 } from "./motion-preference";
 
-test("parseStoredMotionMode defaults cleanly to system for unknown values", () => {
+test("parseStoredMotionMode defaults cleanly to full for unknown values", () => {
   assert.equal(parseStoredMotionMode("full"), "full");
   assert.equal(parseStoredMotionMode("reduced"), "reduced");
   assert.equal(parseStoredMotionMode("system"), "system");
-  assert.equal(parseStoredMotionMode(null), "system");
-  assert.equal(parseStoredMotionMode(undefined), "system");
-  assert.equal(parseStoredMotionMode("invalid"), "system");
+  assert.equal(parseStoredMotionMode(null), "full");
+  assert.equal(parseStoredMotionMode(undefined), "full");
+  assert.equal(parseStoredMotionMode("invalid"), "full");
 });
 
 test("resolveReducedMotion respects system default while allowing explicit overrides", () => {

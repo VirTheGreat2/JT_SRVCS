@@ -5,6 +5,7 @@ export const VEHICLE_CATEGORY_OPTIONS = [
   "MPV",
   "Toyota Grandia Tourer",
   "Toyota Alphard Executive Lounge",
+  "Toyota Hiace Super Grandia Elite",
   "SUV",
   "Van",
   "VIP Van",

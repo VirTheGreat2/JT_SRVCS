@@ -70,7 +70,8 @@ export const FLEET_FILTER_TABS: Array<{
   {
     id: "VIP Van",
     label: "VIP Van",
-    description: "Executive vans including the Toyota Alphard Executive Lounge.",
+    description:
+      "Executive vans including the Toyota Alphard Executive Lounge and Toyota Hiace Super Grandia Elite.",
   },
   {
     id: "Premium/VIP",
@@ -92,13 +93,13 @@ export const FLEET_FILTER_TABS: Array<{
 export const FLEET_ENTRIES: FleetUnitEntry[] = [
   {
     id: "sedan-cars",
-    name: "Sedan Cars",
+    name: "Sedan Cars (Mirage G4 / Vios)",
     primaryCategory: "Sedan",
     filterCategories: ["Sedan"],
     bookingCategoryValue: "Sedan",
-    modelsListed: ["Mitsubishi sedan", "Toyota Vios"],
-    seatingCapacity: "1–4 seaters",
-    interiorFeature: "Regular – Premium Pilot Seat Design",
+    modelsListed: ["Mitsubishi Mirage G4", "Toyota Vios"],
+    seatingCapacity: "1–4 Seaters",
+    interiorFeature: "Regular - Premium Pilot Seat Design",
     driverIncluded: true,
     summary:
       "Chauffeured sedan options ideal for airport transfers, solo or small-party corporate trips, and point-to-point NCR & Luzon travel.",
@@ -112,18 +113,17 @@ export const FLEET_ENTRIES: FleetUnitEntry[] = [
   },
   {
     id: "mpv-cars",
-    name: "MPV Cars",
+    name: "MPV Cars (Innova / Xpander / Avanza)",
     primaryCategory: "MPV",
     filterCategories: ["MPV"],
     bookingCategoryValue: "MPV",
-    modelsListed: ["Toyota Innova", "Expander", "Toyota Avanza"],
-    seatingCapacity: "6–7 seaters",
-    interiorFeature: "Regular – Premium Pilot Seat Design",
+    modelsListed: ["Toyota Innova", "Xpander", "Toyota Avanza"],
+    seatingCapacity: "6–7 Seaters",
+    interiorFeature: "Regular - Premium Pilot Seat Design",
     driverIncluded: true,
     summary:
       "Spacious multi-purpose vehicles tailored for family outings, weekend getaways, hotel transfers, and small corporate groups.",
     notes: [
-      '"Expander" shown as supplied in promotional material (pending confirmation for Mitsubishi Xpander).',
       "Includes a professional driver (seating inclusion confirmed upon inquiry).",
     ],
     isGeneralCategoryInquiry: false,
@@ -137,14 +137,34 @@ export const FLEET_ENTRIES: FleetUnitEntry[] = [
     filterCategories: ["Van"],
     bookingCategoryValue: "Toyota Grandia Tourer",
     modelsListed: ["Toyota Grandia Tourer"],
-    seatingCapacity: "14 seaters",
+    seatingCapacity: "14 Seaters",
     interiorFeature: "Highroof Van / Artista Van",
     driverIncluded: true,
     summary:
       "Dedicated highroof group van transport built for corporate delegations, airport group arrivals, family trips, and multi-day Luzon tours.",
     notes: [
       "Includes a professional driver (seating inclusion confirmed upon inquiry).",
-      "Specific Grandia Tourer sub-variant and Artista Van cabin setup confirmed directly with our team.",
+    ],
+    isGeneralCategoryInquiry: false,
+    featuredOnHome: true,
+    photoPath: null,
+  },
+  {
+    id: "toyota-hiace-super-grandia-elite",
+    name: "Toyota Hiace Super Grandia Elite",
+    primaryCategory: "VIP Van",
+    filterCategories: ["VIP Van", "Premium/VIP"],
+    bookingCategoryValue: "Toyota Hiace Super Grandia Elite",
+    modelsListed: ["Toyota Hiace Super Grandia Elite"],
+    seatingCapacity: "10 Seaters",
+    interiorFeature: "Premium Pilot Seat | Luxurious Design",
+    colorsAvailable: [{ label: "Black", hex: "#09090b" }],
+    driverIncluded: true,
+    summary:
+      "Executive VIP van designed for corporate travel, private family itineraries, and dignified group transport with premium pilot seating.",
+    notes: [
+      "Available in Black.",
+      "Includes a professional driver (seating inclusion confirmed upon inquiry).",
     ],
     isGeneralCategoryInquiry: false,
     featuredOnHome: true,
@@ -153,11 +173,11 @@ export const FLEET_ENTRIES: FleetUnitEntry[] = [
   {
     id: "toyota-alphard-executive-lounge",
     name: "Toyota Alphard Executive Lounge",
-    primaryCategory: "Premium/VIP",
-    filterCategories: ["Premium/VIP", "VIP Van"],
+    primaryCategory: "VIP Van",
+    filterCategories: ["VIP Van", "Premium/VIP"],
     bookingCategoryValue: "Toyota Alphard Executive Lounge",
     modelsListed: ["Toyota Alphard Executive Lounge"],
-    seatingCapacity: "6–8 seaters",
+    seatingCapacity: "6–8 Seaters",
     interiorFeature: "Premium Pilot Seat | Luxurious Design",
     colorsAvailable: [
       { label: "White", hex: "#fafafa" },
@@ -167,7 +187,7 @@ export const FLEET_ENTRIES: FleetUnitEntry[] = [
     summary:
       "Flagship VIP executive van crafted for distinguished guests, corporate leadership, bridal car transport, and elevated private travel.",
     notes: [
-      "Available in White or Black (subject to schedule availability).",
+      "Available in White or Black.",
       "Includes a professional driver (seating inclusion confirmed upon inquiry).",
     ],
     isGeneralCategoryInquiry: false,

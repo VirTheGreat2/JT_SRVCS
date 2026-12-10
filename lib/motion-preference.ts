@@ -8,7 +8,7 @@ export function parseStoredMotionMode(
   if (raw === "full" || raw === "reduced" || raw === "system") {
     return raw;
   }
-  return "system";
+  return "full";
 }
 
 export function resolveReducedMotion(
