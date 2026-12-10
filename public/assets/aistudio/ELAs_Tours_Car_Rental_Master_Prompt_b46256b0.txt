@@ -1,0 +1,990 @@
+# MASTER WEBSITE BUILD PROMPT — ELA'S TOURS & CAR RENTAL
+
+Act as a senior full-stack web developer, award-winning UI/UX designer, creative director, motion designer, and software architect.
+
+Build a complete, premium, modern, visually impressive, fully responsive website for:
+
+ELA's Tours & Car Rental - Iloilo
+
+This is a real car rental, motorbike rental, tours, and private transportation business based in Iloilo, Philippines.
+
+I have attached screenshots of the business's existing Facebook advertisements, vehicle listings, tour promotions, and contact information. Carefully inspect ALL attached screenshots. Treat the information in this prompt as the primary source of business content.
+
+Your responsibility is to transform this business's existing promotional materials into a sophisticated, professional, premium online experience.
+
+IMPORTANT: Do NOT create a generic car rental website template. Independently create the entire creative direction, design system, layouts, animations, interactions, and user experience.
+
+Actually implement the website. Do not just provide a proposal or wireframe.
+
+# 1. PROJECT OBJECTIVE
+
+Create a complete official website that presents ELA's as a professional travel and transportation service provider.
+
+The website should help potential customers:
+- Discover available rental vehicles.
+- Explore car and motorbike rental options.
+- Understand available rental arrangements.
+- Browse Iloilo and Gigantes Island tour packages.
+- Explore private transfers around Panay Island.
+- View destinations and tour itineraries.
+- Send rental and tour booking inquiries.
+- Contact the business through WhatsApp, Viber, or phone.
+
+The website should communicate professionalism, convenience, reliability, and a strong local travel identity.
+
+Primary objectives:
+1. Generate more booking inquiries.
+2. Showcase every available service and vehicle.
+3. Make tour packages easier to understand.
+4. Simplify customer inquiries.
+5. Establish a professional online presence.
+6. Improve search engine discoverability.
+
+# 2. BRAND IDENTITY AND CREATIVE DIRECTION
+
+Business name: ELA's Tours & Car Rental
+
+Location: Iloilo, Philippines.
+
+Coverage: Iloilo City and Panay Island.
+
+Existing branding reference: The existing business logo and advertisements use blue and orange.
+
+Use this identity as inspiration, but significantly modernize the overall appearance.
+
+Suggested palette:
+- Deep Navy: #071A35
+- Royal Blue: #0757B8
+- Electric Blue: #1677E8
+- Warm Orange: #F58235
+- Light Orange: #FFAC62
+- Off White: #F7FAFD
+- White: #FFFFFF
+- Muted Blue Gray: #64748B
+
+You may refine these colors while preserving the original brand identity.
+
+Typography: Use modern premium typefaces such as Manrope, Inter, Plus Jakarta Sans, or similar.
+
+Design direction:
+- Premium travel agency aesthetics.
+- Modern automotive showroom aesthetics.
+- Clean editorial layouts.
+- Large immersive photography.
+- Sophisticated typography.
+- Beautiful gradients.
+- Layered visual elements.
+- Smooth transitions.
+- Carefully designed negative space.
+- Rounded but professional components.
+- High-quality icons.
+- Beautiful responsive navigation.
+- Modern glass effects used selectively.
+
+Do not copy the existing advertisement designs literally. Use them for branding and content reference.
+
+Avoid cheap templates, outdated themes, and generic AI-generated website aesthetics.
+
+# 3. ANIMATION AND MOTION DESIGN
+
+This is one of the most important requirements.
+
+Create an impressive motion design system using Framer Motion or the compatible Motion library, GSAP if beneficial, CSS animations, and scroll-driven interactions.
+
+You have creative freedom to determine which effects work best.
+
+HERO ANIMATIONS:
+- Cinematic entrance animation.
+- Large typography with staggered reveals.
+- Animated background layers.
+- Subtle moving gradient lighting.
+- Scenic background parallax.
+- Vehicle image entrance animation.
+- Floating decorative elements.
+- Smooth CTA hover animations.
+- Beautiful transition into the next section.
+
+SCROLL ANIMATIONS:
+- Scroll-triggered fade and reveal effects.
+- Staggered section animations.
+- Horizontal image transitions.
+- Parallax photography.
+- Animated route lines.
+- Smooth section transitions.
+- Progressive image reveals.
+- Subtle zoom effects.
+
+VEHICLE INTERACTIONS:
+- Sophisticated vehicle card entrance animations.
+- Subtle hover elevation.
+- Vehicle image zoom on hover.
+- Interactive category filters.
+- Smooth tab transitions.
+- Animated selected states.
+- Vehicle detail modal or dedicated detail page.
+
+TOUR ANIMATIONS:
+- Destination image reveals.
+- Animated location markers.
+- Animated route illustrations.
+- Interactive itinerary elements.
+- Beautiful image gallery transitions.
+- Smooth tour detail transitions.
+
+MICRO-INTERACTIONS:
+- Animated buttons.
+- Magnetic-style CTA interactions where appropriate.
+- Smooth navigation indicators.
+- Animated icons.
+- Floating WhatsApp contact button.
+- Loading transitions.
+- Form interaction feedback.
+- Subtle desktop cursor effects where appropriate.
+
+Animation rules:
+- Make effects smooth, premium, and intentional.
+- Do not animate everything unnecessarily.
+- Avoid excessive blur, constant movement, and visual clutter.
+- Maintain excellent mobile performance.
+- Respect prefers-reduced-motion accessibility settings.
+- Use hardware-friendly animation techniques.
+
+# 4. WEBSITE STRUCTURE
+
+Build the following complete website experience.
+
+## PAGE 1: HOMEPAGE
+
+The homepage should be the most visually impressive part of the website.
+
+### A. Navigation
+
+Create an elegant responsive navigation bar.
+
+Brand: ELA's Tours & Car Rental.
+
+Links:
+- Home
+- Our Fleet
+- Tours
+- Transfers
+- About
+- Contact
+
+Include a prominent Request a Booking button.
+
+Requirements:
+- Sticky or intelligently fixed navigation.
+- Smooth scrolling.
+- Beautiful hover interactions.
+- Appropriate appearance changes when scrolling.
+- Mobile navigation menu.
+- Fully functional responsive behavior.
+
+### B. Hero Section
+
+Create a full-width cinematic hero.
+
+Suggested headline:
+
+"Your Journey Around Iloilo Starts Here."
+
+Supporting description:
+
+"Explore Iloilo and beyond with convenient car rentals, flexible tour experiences, and private transportation services from ELA's Tours & Car Rental."
+
+Primary button: Explore Our Services
+
+Secondary button: Contact Us
+
+Use stunning travel and vehicle photography inspired by Iloilo and Panay Island.
+
+Creative elements may include:
+- Full-screen scenic background.
+- Large vehicle photography.
+- Layered background photography.
+- Animated gradients.
+- Floating destination labels.
+- Subtle route graphics.
+- Sophisticated lighting effects.
+- Asymmetric image composition.
+
+Immediately communicate that ELA's offers more than ordinary vehicle rentals.
+
+### C. Service Overview
+
+Create four premium service cards:
+
+1. Car & Motorbike Rentals
+2. Iloilo Tour Packages
+3. Private Transfers
+4. Airport & Hotel Delivery
+
+Each card needs an appropriate photograph, short description, icon, and navigation action.
+
+### D. Business Highlights
+
+Create a sophisticated trust section featuring:
+- BIR Registered.
+- With Business Permit.
+- Daily, Weekly, and Monthly Rental Options.
+- Self-Drive and With-Driver Car Rental.
+- Iloilo and Panay Service Coverage.
+- Flexible Tour Itineraries.
+
+The BIR and business permit claims come from the supplied advertisements. Make these editable and retain them only after the owner verifies them.
+
+### E. Featured Fleet
+
+Show selected vehicles with photographs, names, categories, and inquiry buttons.
+
+Provide navigation to the complete fleet.
+
+### F. Featured Tours
+
+Feature:
+- Iloilo City Tour.
+- Iloilo City + Garin Farm Tour.
+- Gigantes Island Tour.
+
+Use beautiful destination photography, attractive tour cards, and links to detailed itineraries.
+
+### G. Private Transfer Promotion
+
+Create a visually distinctive section advertising private transfers around Panay Island.
+
+Suggested heading:
+
+"Travel Across Panay, Comfortably."
+
+Show popular transfer routes and a button leading to the transfer inquiry section.
+
+### H. Final Call to Action
+
+Create an impressive booking section.
+
+Suggested headline:
+
+"Wherever Your Journey Takes You, Let's Get You There."
+
+Button: Start Your Booking Inquiry.
+
+### I. Footer
+
+Include:
+- ELA's Tours & Car Rental.
+- Iloilo, Philippines.
+- Contact number: 09543267335.
+- WhatsApp.
+- Viber.
+- Quick navigation.
+- Fleet links.
+- Tour links.
+- Transfer links.
+- Copyright notice.
+
+Do not invent an address or email address.
+
+# 5. COMPLETE FLEET PAGE
+
+Create a dedicated vehicle showroom.
+
+Include EVERY vehicle listed below.
+
+Use attractive, consistent vehicle cards and category filters.
+
+## CATEGORY A: 5-SEATER SEDAN
+
+Vehicles:
+1. Vios ATIV
+2. MG5
+3. Mirage G4
+4. Vios
+5. Dzire
+
+Advertised classification: Available 5-seater cars.
+
+Rental arrangements:
+- Daily.
+- Weekly.
+- Monthly.
+- With driver.
+- Self-drive.
+
+## CATEGORY B: MPV
+
+Vehicles:
+1. Stargazer
+2. Avanza
+3. Xpander
+
+The advertisement identifies these as MPVs and promotes a 7-seater automatic vehicle category.
+
+## CATEGORY C: SUV
+
+Vehicles:
+1. Fortuner
+2. Everest
+
+Classification: SUV.
+
+IMPORTANT CAPACITY NOTE:
+
+The Facebook advertisement describes an 8-seater SUV category, but the separate vehicle advertisement shows Fortuner and Everest beneath an automatic 7-seater vehicle banner.
+
+Do not invent or assign passenger capacity to individual models. Make capacity configurable and mark it for owner confirmation.
+
+## CATEGORY D: PICKUP TRUCK
+
+Vehicles:
+1. Nissan Navara Calibre Gray
+2. Nissan Navara Calibre Red
+
+Advertised as automatic pickups.
+
+Rental arrangements:
+- Daily.
+- Weekly.
+- Monthly.
+- With driver.
+- Self-drive.
+
+## CATEGORY E: VAN
+
+Available category: 15-seater Van.
+
+No specific van models are identified in the screenshots.
+
+Do not invent manufacturers or model names.
+
+## CATEGORY F: MOTORBIKES
+
+Vehicles:
+1. ADV X 150CC
+2. Honda Click 125CC
+
+Advertised inclusions:
+- Free use of two helmets.
+- Phone holder.
+
+Rental options:
+- Daily.
+- Weekly.
+- Monthly.
+
+## VEHICLE CARD REQUIREMENTS
+
+Each vehicle card should include:
+- Vehicle photograph.
+- Vehicle name.
+- Vehicle category.
+- Passenger capacity only when confirmed.
+- Transmission information only when confirmed.
+- Available rental arrangements.
+- Inquiry button.
+
+Do not show fake prices.
+
+Use:
+"Request Rental Rates"
+or
+"Inquire About Availability"
+
+When a customer selects a vehicle, direct them to a booking inquiry form with the selected vehicle automatically populated.
+
+Category filters:
+- All Vehicles
+- Sedan
+- MPV
+- SUV
+- Pickup
+- Van
+- Motorbike
+
+The fleet should feel like a premium automotive showroom.
+
+Use correct vehicle photographs whenever possible. Do not use unrelated car photographs and label them as specific models. Where exact images are unavailable, use editable placeholders.
+
+# 6. TOUR PACKAGES PAGE
+
+Create a dedicated Tours page.
+
+The tour experience should be one of the major highlights.
+
+Include beautiful individual tour sections with photography, destination lists, descriptions, flexible itineraries, and inquiry buttons.
+
+Preserve the exact destinations. Do not silently remove, rename, or replace them.
+
+## TOUR A: ILOILO CITY TOUR
+
+Include all destinations:
+
+1. Jaro Cathedral & Belfry
+2. Casa Mariquit
+3. Festive Walk Iloilo
+4. Iloilo Business Park
+5. Iloilo Museum of Contemporary Art (ILOMOCA)
+6. Iloilo River Esplanade
+7. Molo Church & Plaza
+8. Molo Mansion
+9. Museo Iloilo
+10. Casa Real / Iloilo Provincial Capitol
+11. Museum of Philippine Economic History
+12. Museum of Philippine Maritime History
+13. Calle Real
+14. Plaza Libertad
+15. Fort San Pedro
+
+Present destinations in a visually appealing itinerary layout.
+
+Possible elements:
+- Interactive destination timeline.
+- Photo gallery.
+- Location cards.
+- Animated map-inspired route visualization.
+- Expandable itinerary details.
+
+Do not invent the sequence, travel time, opening hours, or admission fees.
+
+## TOUR B: ILOILO CITY + GARIN FARM TOUR
+
+Include all destinations:
+
+1. Jaro Cathedral & Belfry
+2. Casa Mariquit
+3. Festive Walk Iloilo
+4. Iloilo Business Park
+5. Molo Mansion
+6. Molo Church & Plaza
+7. Iloilo River Esplanade
+8. Calle Real
+9. Plaza Libertad
+10. Guimbal Church
+11. Guimbal Plaza
+12. Miag-ao Church
+13. Garin Farm – Stairway to Heaven
+
+Give Garin Farm an especially attractive visual presentation.
+
+Use imagery inspired by Garin Farm's pilgrimage attraction and Stairway to Heaven.
+
+The itinerary is flexible and may be adjusted based on guest preferences.
+
+## TOUR C: GIGANTES ISLAND TOUR
+
+Include all destinations:
+
+1. Cabugao Gamay Island
+2. Tangke Saltwater Lagoon
+3. Antonia Beach
+4. Bantigue Island & Sandbar
+5. Cabugao Dako Island
+6. Pulupandan Islet (Ojatras Island)
+7. Mini Boracay (Calumpang Island)
+8. Pawikan Cave
+
+Use impressive island and beach photography.
+
+Give this tour its own attractive visual identity while retaining the overall website branding.
+
+Present the locations using photo cards or an interactive itinerary.
+
+Include this statement:
+
+"Your itinerary is flexible and can be adjusted based on your preferences."
+
+Do not invent island tour schedules, boat arrangements, admission prices, or package inclusions.
+
+## TOUR BOOKING INTERACTION
+
+Each tour must have a booking inquiry button.
+
+When selected, open a form with the relevant tour automatically selected.
+
+Collect:
+- Full name.
+- Contact number.
+- Selected tour.
+- Preferred travel date.
+- Number of guests.
+- Preferred pickup location.
+- Special requests.
+
+Explain that customers may request itinerary adjustments.
+
+# 7. PRIVATE TRANSFERS PAGE
+
+Create a modern, visually engaging transfer booking interface.
+
+Heading:
+
+"Private Transfers Around Panay Island"
+
+Supporting text:
+
+"Convenient pick-up and drop-off transportation services for your journeys around Iloilo and Panay Island."
+
+## AVAILABLE ROUTES
+
+1. Airport ↔ Hotel
+2. Iloilo City ↔ Dumangas Port
+3. Iloilo City ↔ Caticlan Port (Boracay)
+4. Iloilo City ↔ Antique
+5. Iloilo City ↔ Roxas City
+6. Iloilo City ↔ Bancal Port
+7. Iloilo City ↔ Concepcion
+
+These routes are advertised in both directions.
+
+Additional advertised service:
+
+"Pick-up and drop-off service is available at any point in Panay."
+
+## TRANSFER INTERFACE
+
+Build an attractive interactive route selection interface.
+
+Fields:
+- Pick-up location.
+- Drop-off location.
+- Departure date.
+- Departure time.
+- Number of passengers.
+- Vehicle preference.
+- Additional requests.
+- Customer name.
+- Contact number.
+
+Customers should be able to select advertised routes or enter custom pickup and destination locations.
+
+Include a swap-pickup-and-drop-off interaction.
+
+Button: Request Transfer.
+
+IMPORTANT:
+
+This is an INQUIRY system, not a confirmed real-time transportation reservation system.
+
+Do not claim that vehicles are automatically reserved.
+
+Do not invent route fares, travel durations, or 24/7 availability.
+
+# 8. RENTAL INQUIRY SYSTEM
+
+Create a polished booking inquiry experience accessible from navigation and vehicle cards.
+
+Support these inquiry types:
+
+## A. CAR RENTAL
+
+Collect:
+- Customer name.
+- Contact number.
+- Vehicle category.
+- Specific vehicle.
+- Rental method: self-drive or with driver.
+- Start date.
+- End date.
+- Pickup location.
+- Drop-off location.
+- Additional message.
+
+## B. MOTORBIKE RENTAL
+
+Collect:
+- Customer name.
+- Contact number.
+- Selected motorbike.
+- Start date.
+- End date.
+- Pickup location.
+- Additional message.
+
+## C. TOUR INQUIRY
+
+Collect:
+- Customer name.
+- Contact number.
+- Tour package.
+- Travel date.
+- Number of guests.
+- Pickup location.
+- Additional requests.
+
+## D. TRANSFER INQUIRY
+
+Collect:
+- Customer name.
+- Contact number.
+- Pickup location.
+- Destination.
+- Departure date.
+- Preferred time.
+- Number of passengers.
+- Vehicle preference.
+- Additional message.
+
+Make the booking interface elegant and easy to use.
+
+Use proper validation and helpful error messages.
+
+Forms must be mobile friendly.
+
+## WHATSAPP INTEGRATION
+
+Official contact number: 09543267335.
+
+WhatsApp number: 09543267335.
+
+Use the correctly normalized Philippine number:
+
+https://wa.me/639543267335
+
+When a customer submits a form, generate a properly formatted WhatsApp inquiry containing the information provided.
+
+Example:
+
+Hello ELA's Tours & Car Rental!
+
+I would like to make an inquiry.
+
+Service: Car Rental
+Vehicle: Vios ATIV
+Rental Type: Self-Drive
+Start Date: [Selected Date]
+End Date: [Selected Date]
+Pickup Location: [Location]
+Drop-off Location: [Location]
+
+Customer Name: [Name]
+Contact Number: [Number]
+
+Additional Requests:
+[Message]
+
+Please provide the rental rates and availability.
+
+Thank you!
+
+Automatically adapt the WhatsApp message to the selected service.
+
+Also implement:
+- Click-to-call integration using the business number.
+- WhatsApp contact integration.
+- Viber contact option using the same number.
+- Floating WhatsApp button.
+
+IMPORTANT:
+
+Do not create a fake booking confirmation.
+
+Clearly tell customers that ELA's must confirm rates and availability.
+
+# 9. ABOUT PAGE / ABOUT SECTION
+
+Create a professional About section.
+
+Business name: ELA's Tours & Car Rental.
+
+The advertisements show that the business provides rental vehicles and transportation services throughout Iloilo and Panay Island.
+
+Advertised services:
+- Car rental.
+- Motorbike rental.
+- Airport delivery.
+- Hotel and condominium delivery.
+- Self-drive rentals.
+- Rentals with a driver.
+- Private transfers.
+- Iloilo tours.
+
+Communicate the offerings in a polished and trustworthy way.
+
+Do not invent:
+- Company founding year.
+- Owner names.
+- Number of employees.
+- Business history.
+- Additional certifications.
+- Awards.
+- Customer statistics.
+- Testimonials.
+
+Create an attractive company introduction using only the information available.
+
+# 10. CONTACT PAGE
+
+Create a beautiful contact experience.
+
+Business: ELA's Tours & Car Rental.
+
+Location: Iloilo, Philippines.
+
+Phone / Call / Text: 09543267335.
+
+WhatsApp: 09543267335.
+
+Viber: 09543267335.
+
+Services: Iloilo and Panay Island.
+
+Include:
+- Direct call button.
+- WhatsApp button.
+- Viber button.
+- General inquiry form.
+- Service inquiry selector.
+- Contact details.
+
+Do not fabricate a physical address, email address, or social media URL.
+
+# 11. FREQUENTLY ASKED QUESTIONS
+
+Create a professionally designed FAQ section.
+
+Questions based on the business's Facebook message prompts:
+
+1. What are your car rental rates?
+2. Do you offer discounts for long-term rentals?
+3. Is airport delivery available 24/7?
+4. What vehicles are available?
+5. Do you offer self-drive rentals?
+6. Can I rent a vehicle with a driver?
+7. Are daily, weekly, and monthly rentals available?
+8. Do you offer hotel or condominium delivery?
+9. Can tour itineraries be customized?
+10. How can I request a booking?
+
+Use accurate responses.
+
+Rental rates:
+"Please contact us directly for current rental rates and availability."
+
+Long-term discounts:
+"Please message our team to inquire about available long-term rental offers."
+
+Airport delivery:
+"Airport delivery is one of our advertised services. Please contact our team to confirm your preferred delivery time."
+
+Vehicle availability:
+"Browse our vehicle selection or contact us to confirm availability for your preferred dates."
+
+Customized itineraries:
+"Our advertised tours offer flexible itineraries that can be adjusted based on guest preferences."
+
+Never claim 24/7 services, guaranteed discounts, or other unconfirmed policies.
+
+# 12. IMAGE AND PHOTOGRAPHY DIRECTION
+
+Photography is extremely important.
+
+Use high-quality visual assets matching the exact content.
+
+Required image categories:
+- Iloilo City scenery.
+- Iloilo heritage attractions.
+- Gigantes Island beaches.
+- Garin Farm.
+- Panay Island travel photography.
+- Cars and sedans.
+- MPVs and SUVs.
+- Pickup trucks.
+- Passenger vans.
+- Motorbikes.
+
+Use large, beautiful images with carefully chosen crops.
+
+For tour destinations, use images that genuinely represent the named destinations.
+
+For fleet images, use correct vehicle models whenever possible.
+
+Organize images so they can easily be replaced with actual business photographs.
+
+Use optimized responsive image formats, lazy loading, and appropriate aspect ratios.
+
+Do not use entire Facebook screenshots as vehicle photographs.
+
+Do not make fake logos or use unrelated vehicle photos as if they were actual company vehicles.
+
+When actual photographs are unavailable, use attractive replaceable placeholders.
+
+# 13. TECHNICAL REQUIREMENTS
+
+Build this as an actual functional website.
+
+Use the existing compatible development environment. If there is no existing stack, use a modern React and TypeScript setup with Tailwind CSS.
+
+Use compatible animation libraries where beneficial.
+
+Prefer reusable components and clean architecture.
+
+Organize business content into structured configuration or data files so these can easily be updated:
+- Business information.
+- Contact details.
+- Vehicle inventory.
+- Vehicle classifications.
+- Vehicle images.
+- Tour destinations.
+- Transfer routes.
+- Rental options.
+- FAQ entries.
+
+Technical requirements:
+
+1. Fully responsive design.
+2. Mobile-first implementation.
+3. Functional navigation.
+4. Working vehicle category filters.
+5. Working inquiry forms.
+6. WhatsApp message generation.
+7. Click-to-call functionality.
+8. Viber contact integration.
+9. Proper form validation.
+10. Smooth navigation and transitions.
+11. Accessible buttons and controls.
+12. Optimized images.
+13. Proper page metadata.
+14. Search-engine-friendly structure.
+15. Reusable components.
+16. Clean TypeScript implementation.
+17. Good loading performance.
+18. No unnecessary dependencies.
+19. No broken links.
+20. No unfinished buttons.
+
+SEO search terms:
+- ELA's Tours & Car Rental.
+- Car Rental Iloilo.
+- Car Rental in Iloilo City.
+- Self Drive Car Rental Iloilo.
+- Van Rental Iloilo.
+- Motorbike Rental Iloilo.
+- Iloilo City Tour.
+- Gigantes Island Tour.
+- Private Transfers Panay.
+- Airport Transfer Iloilo.
+
+Use natural descriptions instead of keyword stuffing.
+
+Create appropriate Open Graph metadata and favicon support.
+
+Make the website deployment-friendly for Vercel.
+
+# 14. FUNCTIONALITY AND BUSINESS DATA ACCURACY RULES
+
+The supplied business advertisements are the source of truth.
+
+Do not invent:
+- Rental prices.
+- Tour prices.
+- Business address.
+- Vehicle specifications.
+- Exact vehicle capacities.
+- Vehicle model years.
+- Opening hours.
+- Cancellation policies.
+- Deposit requirements.
+- Payment methods.
+- Insurance coverage.
+- Driver qualifications.
+- Tour inclusions.
+- Travel schedules.
+- Availability calendars.
+- Customer testimonials.
+- Company history.
+
+Do not display fake prices such as ₱1,500/day.
+
+Do not create a fake live availability calendar.
+
+Do not claim that a vehicle has been reserved when a customer submits a form.
+
+All missing business information must be configurable and clearly marked for future owner confirmation.
+
+Use "Inquire for Rates" and "Check Availability" where exact rates or availability are unknown.
+
+Preserve the original business name and contact number.
+
+Do not remove advertised services, vehicles, routes, or destinations.
+
+# 15. FINAL DESIGN QUALITY EXPECTATIONS
+
+The finished result should feel like a professionally commissioned website from an experienced web design agency.
+
+Pay special attention to:
+- Visual hierarchy.
+- Consistent spacing.
+- Typography scale.
+- Image selection.
+- Responsive composition.
+- Color contrast.
+- Motion design.
+- Interactive behavior.
+- Navigation clarity.
+- Conversion-focused layout.
+- Mobile usability.
+- Professional presentation.
+
+Avoid common AI-generated website problems:
+- Generic repetitive cards.
+- Excessive gradients.
+- Too many floating elements.
+- Inconsistent font sizes.
+- Inconsistent border radiuses.
+- Unnecessary empty sections.
+- Repeated content.
+- Fake statistics.
+- Fake reviews.
+- Broken buttons.
+- Nonfunctional interactions.
+- Oversized mobile layouts.
+- Poorly cropped vehicle imagery.
+- Excessive animation.
+
+The desktop experience should be visually impressive. The mobile experience is equally important.
+
+Make mobile navigation, vehicle cards, tour galleries, booking forms, and contact buttons intentionally designed for mobile users.
+
+# 16. IMPLEMENTATION INSTRUCTIONS
+
+Now begin building the actual website.
+
+Do not respond with a project proposal or a simple list of suggested features.
+
+Start implementing the complete website with:
+- Full design system.
+- Functional navigation.
+- Complete pages or sections.
+- Animations.
+- Responsive layouts.
+- Vehicle listings.
+- Tour information.
+- Transfer routes.
+- Working inquiry interactions.
+
+Use your own professional creative judgment.
+
+If a particular visual effect is impractical, implement an equally polished alternative.
+
+Prioritize a fully implemented, cohesive, polished website rather than a partially completed interface.
+
+After completing the implementation, inspect your own work and correct:
+- Layout inconsistencies.
+- Visual bugs.
+- Mobile responsiveness issues.
+- Broken links.
+- Nonfunctional buttons.
+- Incorrect business information.
+- Animation glitches.
+- Form validation issues.
+- Performance problems.
+
+Do not stop after the homepage. Complete the entire planned experience.
+
+FINAL GOAL:
+
+Create an outstanding official website for ELA's Tours & Car Rental that transforms its existing Facebook-based advertising into a modern, premium, professional online booking and travel discovery experience.
+
+Make it beautiful, smooth, functional, and ready for further business-owner customization and eventual production deployment.
+
+BEGIN BUILDING NOW.
