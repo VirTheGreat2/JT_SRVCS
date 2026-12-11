@@ -85,7 +85,7 @@ export default function HomeShowcase() {
   );
 
   const [spotlightId, setSpotlightId] = useState<string>(
-    featuredModels[featuredModels.length - 1]?.id || "toyota-alphard-executive-lounge"
+    featuredModels[0]?.id || "toyota-alphard-executive-lounge"
   );
 
   const spotlightVehicle =
@@ -247,16 +247,16 @@ export default function HomeShowcase() {
                 Documentation
               </p>
               <p className="text-sm font-semibold text-white">
-                DTI &amp; BIR · Official Sales Invoices
+                DTI & BIR · Official Sales Invoices
               </p>
             </EditorialReveal>
 
             <EditorialReveal immediate delay={0.52} className="space-y-1">
               <p className="text-zinc-400 uppercase tracking-wider text-[11px]">
-                Coverage &amp; Bases
+                Coverage & Bases
               </p>
               <p className="text-sm font-semibold text-white">
-                NCR &amp; Luzon (Laguna · QC)
+                NCR & Luzon (Laguna · QC)
               </p>
             </EditorialReveal>
 
@@ -306,7 +306,7 @@ export default function HomeShowcase() {
                 <BrandLogo size="lg" />
               </div>
               <p className="text-[11px] font-mono-tabular uppercase tracking-widest text-zinc-500">
-                DTI &amp; BIR Registered
+                DTI & BIR Registered
               </p>
             </ClipImageReveal>
           </div>
@@ -320,7 +320,7 @@ export default function HomeShowcase() {
 
             <h2 className="font-display text-2xl sm:text-4xl lg:text-[2.6rem] font-bold tracking-tight leading-[1.12] text-zinc-950 text-balance-head">
               <EditorialLineReveal delay={0.05}>
-                Chauffeured Cars &amp; Vans Tailored for
+                Chauffeured Cars & Vans Tailored for
               </EditorialLineReveal>
               <EditorialLineReveal delay={0.14}>
                 Individuals, Families, and Businesses
@@ -377,7 +377,7 @@ export default function HomeShowcase() {
                 href="/fleet"
                 className="group inline-flex items-center gap-2 px-5 py-2.5 bg-zinc-950 text-white text-xs sm:text-sm font-semibold rounded-md hover:bg-zinc-800 active:scale-[0.98] transition-all self-start md:self-auto whitespace-nowrap"
               >
-                <span>Explore Full Fleet (9 Categories)</span>
+                <span>Explore Full Fleet (7 Categories)</span>
                 <ArrowRight
                   className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
                   aria-hidden="true"
@@ -534,40 +534,42 @@ export default function HomeShowcase() {
             </div>
 
             {/* Additional Fleet & Transport Categories Strip */}
-            <EditorialReveal className="bg-white border border-zinc-200 p-6 space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <h3 className="font-display text-base font-bold text-zinc-950">
-                  Additional Fleet &amp; Transport Categories
-                </h3>
-                <p className="text-xs text-zinc-500">
-                  Models, seating limits &amp; schedules confirmed upon inquiry
-                </p>
-              </div>
+            {additionalCategories.length > 0 && (
+              <EditorialReveal className="bg-white border border-zinc-200 p-6 space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <h3 className="font-display text-base font-bold text-zinc-950">
+                    Additional Fleet & Transport Categories
+                  </h3>
+                  <p className="text-xs text-zinc-500">
+                    Models, seating limits & schedules confirmed upon inquiry
+                  </p>
+                </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-                {additionalCategories.map((cat) => (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    onClick={() =>
-                      goToBooking({ vehicleCategory: cat.bookingCategoryValue })
-                    }
-                    className="group text-left border border-zinc-200 bg-zinc-50 hover:border-zinc-950 hover:bg-white p-4 min-h-20 transition-all duration-200 flex flex-col justify-between gap-2 cursor-pointer active:scale-[0.98]"
-                  >
-                    <span className="font-display text-sm font-bold text-zinc-950">
-                      {cat.name}
-                    </span>
-                    <span className="text-[11px] text-zinc-600 inline-flex items-center gap-1 group-hover:text-zinc-950">
-                      <span>Inquire</span>
-                      <ArrowRight
-                        className="w-3 h-3 transition-transform duration-200 group-hover:translate-x-1"
-                        aria-hidden="true"
-                      />
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </EditorialReveal>
+                <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                  {additionalCategories.map((cat) => (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      onClick={() =>
+                        goToBooking({ vehicleCategory: cat.bookingCategoryValue })
+                      }
+                      className="group text-left border border-zinc-200 bg-zinc-50 hover:border-zinc-950 hover:bg-white p-4 min-h-20 transition-all duration-200 flex flex-col justify-between gap-2 cursor-pointer active:scale-[0.98]"
+                    >
+                      <span className="font-display text-sm font-bold text-zinc-950">
+                        {cat.name}
+                      </span>
+                      <span className="text-[11px] text-zinc-600 inline-flex items-center gap-1 group-hover:text-zinc-950">
+                        <span>Inquire</span>
+                        <ArrowRight
+                          className="w-3 h-3 transition-transform duration-200 group-hover:translate-x-1"
+                          aria-hidden="true"
+                        />
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </EditorialReveal>
+            )}
           </div>
         </div>
       </section>
@@ -580,7 +582,7 @@ export default function HomeShowcase() {
               Our Services
             </p>
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-zinc-950">
-              Eight Chauffeured Services Across NCR &amp; Luzon
+              Eight Chauffeured Services Across NCR & Luzon
             </h2>
           </EditorialReveal>
 
@@ -740,16 +742,16 @@ export default function HomeShowcase() {
                 className="w-4 h-4 text-zinc-900"
                 aria-hidden="true"
               />
-              <span>Corporate &amp; Group Mobility</span>
+              <span>Corporate & Group Mobility</span>
             </div>
             <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950">
-              Scaled for Delegations, Teams &amp; Executive Guests
+              Scaled for Delegations, Teams & Executive Guests
             </h2>
             <p className="text-sm text-zinc-600 leading-relaxed">
               Coordinate company events, team building outings, and VIP client
               arrivals with 6–8 seater Toyota Alphard Executive Lounge units,
               14-seater Highroof Toyota Grandia Tourer vans, Coasters, and
-              charter buses—backed by DTI &amp; BIR registration and official
+              charter buses—backed by DTI & BIR registration and official
               Sales Invoices.
             </p>
             <div className="flex flex-wrap gap-3 pt-1">
@@ -849,7 +851,7 @@ export default function HomeShowcase() {
                 <span aria-hidden="true">·</span>
                 <span className="inline-flex items-center gap-1.5">
                   <FileCheck2 className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>DTI &amp; BIR Registered</span>
+                  <span>DTI & BIR Registered</span>
                 </span>
               </div>
             </div>

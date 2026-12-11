@@ -43,13 +43,13 @@ const ASSETS_BY_ID: Record<string, FleetVisualAsset> = {
   },
   "tourist-coaster": {
     src: fleetCoasterImg,
-    alt: "Tourist Coaster — Juan Transport Services",
-    visualCaption: "Tourist Coaster (22–29 Seaters)",
+    alt: "Coaster — Juan Transport Services",
+    visualCaption: "Coaster (22–29 Seaters)",
   },
   "tourist-bus": {
     src: fleetBusImg,
-    alt: "Tourist Bus — Juan Transport Services",
-    visualCaption: "Tourist Bus (45–49 Seaters)",
+    alt: "Bus — Juan Transport Services",
+    visualCaption: "Bus (45–49 Seaters)",
   },
   "tourist-suv": {
     src: fleetSuvImg,
