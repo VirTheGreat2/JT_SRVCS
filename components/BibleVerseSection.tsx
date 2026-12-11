@@ -64,7 +64,7 @@ export default function BibleVerseSection({
           </p>
 
           <EditorialReveal delay={0.24}>
-            <footer className="space-y-1.5">
+            <footer>
               <cite
                 className={`not-italic block font-mono-tabular text-xs sm:text-sm font-semibold tracking-[0.32em] uppercase ${
                   isDark ? "text-zinc-200" : "text-zinc-900"
@@ -72,13 +72,6 @@ export default function BibleVerseSection({
               >
                 Philippians 4:13
               </cite>
-              <p
-                className={`text-[11px] ${
-                  isDark ? "text-zinc-500" : "text-zinc-500"
-                }`}
-              >
-                Featured on the official Juan Transport Services profile
-              </p>
             </footer>
           </EditorialReveal>
         </blockquote>

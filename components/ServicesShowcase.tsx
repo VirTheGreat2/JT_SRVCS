@@ -86,7 +86,7 @@ export default function ServicesShowcase() {
         </div>
       </section>
 
-      {/* 8 Advertised Services Editorial Grid */}
+      {/* 8 Transport Services Editorial Grid */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {TRANSPORT_SERVICES.map((service, idx) => (

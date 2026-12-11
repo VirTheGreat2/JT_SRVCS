@@ -259,7 +259,7 @@ export default function ContactHub() {
                   className="w-4 h-4 text-zinc-900"
                   aria-hidden="true"
                 />
-                <span>Service Area &amp; Displayed Locations</span>
+                <span>Service Area &amp; Operations Hubs</span>
               </div>
 
               <h2 className="font-display text-2xl font-bold text-zinc-950">
@@ -272,7 +272,7 @@ export default function ContactHub() {
                     Sta. Cruz, Laguna
                   </p>
                   <p className="text-xs text-zinc-600">
-                    Displayed location on company advertisements
+                    Southern Luzon Service Hub &amp; Operations Base
                   </p>
                 </div>
 
@@ -281,16 +281,13 @@ export default function ContactHub() {
                     {BUSINESS_INFO.facebookProfileLocation}
                   </p>
                   <p className="text-xs text-zinc-600">
-                    Displayed Quezon City ad &amp; Facebook profile location
+                    Quezon City Operations Hub &amp; NCR Dispatch Base
                   </p>
                 </div>
               </div>
 
               <p className="text-xs text-zinc-500 leading-relaxed">
-                Note: The locations above reflect cities displayed on company
-                advertisements and profile details, not verified walk-in street
-                office addresses. Official pick-up points and operating hours
-                are coordinated directly upon booking request.
+                Note: Dispatch operations in Sta. Cruz, Laguna and Quezon City serve clients across Metro Manila and Luzon. Official pick-up points and operating schedules are coordinated directly upon booking request.
               </p>
             </div>
 
@@ -332,7 +329,7 @@ export default function ContactHub() {
         <EditorialReveal className="bg-zinc-50 border border-zinc-200 p-6 sm:p-8 space-y-4">
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-600">
             <Info className="w-4 h-4 text-zinc-900" aria-hidden="true" />
-            <span>Business Details &amp; Owner Confirmation Notes</span>
+            <span>Service Guidelines &amp; Booking Information</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

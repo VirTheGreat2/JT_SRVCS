@@ -31,7 +31,6 @@ export interface FleetUnitEntry {
   featuredOnHome?: boolean;
   /**
    * Optional verified local photo path under /public when owner supplies individual unit photos.
-   * Composite ad posters are never substituted here.
    */
   photoPath: string | null;
 }
@@ -60,7 +59,7 @@ export const FLEET_FILTER_TABS: Array<{
   {
     id: "SUV",
     label: "SUV",
-    description: "Advertised SUV category available with a professional driver.",
+    description: "Executive SUV category available with a professional driver.",
   },
   {
     id: "Van",
@@ -205,7 +204,7 @@ export const FLEET_ENTRIES: FleetUnitEntry[] = [
     interiorFeature: null,
     driverIncluded: true,
     summary:
-      "Advertised SUV transport category with a professional driver for elevated road comfort across city and provincial Luzon routes.",
+      "Executive SUV transport category with a professional driver for elevated road comfort across city and provincial Luzon routes.",
     notes: [
       "Contact us for current SUV unit availability, seating capacity, and configuration.",
     ],
@@ -262,7 +261,7 @@ export const FLEET_ENTRIES: FleetUnitEntry[] = [
     interiorFeature: null,
     driverIncluded: true,
     summary:
-      "Mid-capacity group transport advertised for company events, team building trips, and coordinated multi-day group tours.",
+      "Mid-capacity group transport for company events, team building trips, and coordinated multi-day group tours.",
     notes: [
       "Contact us for available Coaster seating capacity, route eligibility, and schedule quotes.",
     ],
@@ -281,7 +280,7 @@ export const FLEET_ENTRIES: FleetUnitEntry[] = [
     interiorFeature: null,
     driverIncluded: true,
     summary:
-      "Full-scale group charter transport advertised for large corporate outings, seminars, conferences, and organized Luzon group excursions.",
+      "Full-scale group charter transport for large corporate outings, seminars, conferences, and organized Luzon group excursions.",
     notes: [
       "Contact us for coach specifications, passenger limits, and availability.",
     ],

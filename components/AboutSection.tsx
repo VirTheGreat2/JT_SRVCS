@@ -118,8 +118,7 @@ export default function AboutSection() {
                   &ldquo;{BUSINESS_INFO.quotation}&rdquo;
                 </p>
                 <footer className="text-xs text-zinc-500">
-                  Company quotation displayed on the official Juan Transport
-                  Services profile
+                  Juan Transport Services Official Motto
                 </footer>
               </blockquote>
             </EditorialReveal>

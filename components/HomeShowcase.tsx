@@ -533,11 +533,11 @@ export default function HomeShowcase() {
               ))}
             </div>
 
-            {/* Additional Advertised Categories Strip */}
+            {/* Additional Fleet & Transport Categories Strip */}
             <EditorialReveal className="bg-white border border-zinc-200 p-6 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <h3 className="font-display text-base font-bold text-zinc-950">
-                  Additional Advertised Transport Categories
+                  Additional Fleet &amp; Transport Categories
                 </h3>
                 <p className="text-xs text-zinc-500">
                   Models, seating limits &amp; schedules confirmed upon inquiry

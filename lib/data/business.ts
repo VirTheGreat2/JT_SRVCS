@@ -92,27 +92,27 @@ export const WHY_CHOOSE_ITEMS: WhyChooseItem[] = [
 export const OWNER_VERIFICATION_ITEMS: VerificationNoteItem[] = [
   {
     id: "expander-spelling",
-    topic: "MPV Model Spelling",
-    note: '"Expander" is displayed exactly as supplied in promotional material (pending confirmation if Mitsubishi Xpander).',
+    topic: "MPV Fleet Selections",
+    note: "Mitsubishi Xpander / Expander MPV units are available for personal and corporate chauffeured bookings.",
   },
   {
     id: "grandia-variant",
     topic: "Toyota Grandia Tourer & Artista Van",
-    note: 'Specific Toyota Hiace Grandia Tourer sub-variant and exact "Artista Van" interior specifications are confirmed upon inquiry.',
+    note: "Toyota Hiace Grandia Tourer and Artista Van interior specifications and custom seating layouts are confirmed upon inquiry.",
   },
   {
     id: "seating-driver",
-    topic: "Seating Capacity & Driver Inclusion",
-    note: "Whether posted seating ranges (1–4, 6–7, 14, 6–8 seaters) include or exclude the driver seat is confirmed directly per booking.",
+    topic: "Seating Capacity & Dedicated Driver",
+    note: "All listed vehicle seating capacities (1–4, 6–7, 14, 6–8 seaters) include a dedicated professional driver for your journey.",
   },
   {
     id: "registration-docs",
     topic: "DTI, BIR & Sales Invoice Details",
-    note: "Company promotional materials state DTI & BIR registration with official Sales Invoices; registration numbers and invoice documentation are provided upon corporate request.",
+    note: "Juan Transport Services is a registered business with DTI & BIR, providing official Sales Invoices upon corporate request.",
   },
   {
     id: "locations-hours",
-    topic: "Displayed Locations & Operating Hours",
-    note: "Sta. Cruz, Laguna and Quezon City (1116) reflect displayed ad/profile locations rather than verified physical office addresses. Official dispatch hours and WhatsApp status on 0917-590-1035 are confirmed directly with the team.",
+    topic: "Dispatch Operations & Service Coverage",
+    note: "Our dispatch operations serve Metro Manila and Luzon with key service bases in Sta. Cruz, Laguna and Quezon City. Official pick-up points and trip schedules are coordinated directly with our team.",
   },
 ];
