@@ -13,6 +13,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { BUSINESS_INFO } from "@/lib/data/business";
+import { useLanguage } from "./LanguageContext";
 import {
   buildBookingSummaryText,
   buildMailtoUrl,
@@ -39,6 +40,7 @@ export default function BookingForm({
   initialTripType = "",
   initialAdditionalRequests = "",
 }: BookingFormProps) {
+  const { t } = useLanguage();
   const motionCfg = useDeviceMotionTier();
 
   const [formData, setFormData] = useState<BookingFormData>(() => ({
@@ -127,17 +129,14 @@ export default function BookingForm({
             </div>
             <div className="space-y-1">
               <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
-                Booking Request Ready
+                {t.bookingSubmittedTitle}
               </p>
               <h2 className="font-display text-2xl font-bold tracking-tight text-zinc-950">
-                Review &amp; Send Your Booking Request
+                {t.bookingSubmittedTitle}
               </h2>
               <p className="text-sm text-zinc-600 leading-relaxed">
-                This form prepares a{" "}
-                <strong className="text-zinc-950">Booking Request</strong> (not
-                an instant confirmed reservation). Rates, exact vehicle
-                assignment, and schedule availability will be confirmed directly
-                by {BUSINESS_INFO.name}.
+                {t.bookingSubmittedDesc}{" "}
+                <strong className="text-zinc-950">{BUSINESS_INFO.name}</strong>.
               </p>
             </div>
           </div>
@@ -156,7 +155,7 @@ export default function BookingForm({
               className="inline-flex items-center justify-center gap-2 px-4 py-3 min-h-11 bg-zinc-950 text-white text-xs sm:text-sm font-semibold rounded-md hover:bg-zinc-800 active:scale-[0.98] transition-all"
             >
               <Mail className="w-4 h-4" aria-hidden="true" />
-              <span>Send via Email</span>
+              <span>{t.sendViaEmail}</span>
             </a>
 
             <a
@@ -166,7 +165,7 @@ export default function BookingForm({
               className="inline-flex items-center justify-center gap-2 px-4 py-3 min-h-11 border border-zinc-300 bg-white text-zinc-950 text-xs sm:text-sm font-semibold rounded-md hover:border-zinc-950 active:scale-[0.98] transition-all"
             >
               <MessageCircle className="w-4 h-4" aria-hidden="true" />
-              <span>Send via WhatsApp</span>
+              <span>{t.sendViaWhatsApp}</span>
             </a>
 
             <button
@@ -177,12 +176,12 @@ export default function BookingForm({
               {copied ? (
                 <>
                   <Check className="w-4 h-4" aria-hidden="true" />
-                  <span>Copied Summary</span>
+                  <span>{t.copiedSuccess}</span>
                 </>
               ) : (
                 <>
                   <Copy className="w-4 h-4" aria-hidden="true" />
-                  <span>Copy Summary</span>
+                  <span>{t.copySummaryText}</span>
                 </>
               )}
             </button>
@@ -206,7 +205,7 @@ export default function BookingForm({
               onClick={() => setSubmittedData(null)}
               className="text-xs font-semibold text-zinc-950 editorial-link self-start sm:self-auto whitespace-nowrap shrink-0 cursor-pointer py-1.5"
             >
-              Edit Request Details
+              {t.editRequestDetails}
             </button>
           </div>
         </motion.div>
@@ -226,11 +225,10 @@ export default function BookingForm({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-zinc-950">
-                  Booking &amp; Quote Request Form
+                  {t.bookingFormTitle}
                 </h2>
                 <p className="text-xs sm:text-sm text-zinc-800 font-medium mt-1">
-                  All vehicle bookings include a professional driver. Complete
-                  your trip details below to receive a customized quote.
+                  {t.bookingFormSubtitle}
                 </p>
               </div>
 
@@ -239,7 +237,7 @@ export default function BookingForm({
                   className="w-4 h-4 text-zinc-950"
                   aria-hidden="true"
                 />
-                <span>With Professional Driver</span>
+                <span>{t.withProfessionalDriver}</span>
               </span>
             </div>
 
@@ -321,7 +319,7 @@ export default function BookingForm({
           {/* 01. Passenger Contact Details */}
           <fieldset className="space-y-4">
             <legend className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-950 bg-white pr-2">
-              01. Passenger Contact Details
+              {t.passengerInformation}
             </legend>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               <div className="space-y-1.5">
@@ -329,7 +327,7 @@ export default function BookingForm({
                   htmlFor="booking-fullName"
                   className="block text-xs font-bold text-zinc-950"
                 >
-                  Full Name <span className="text-red-700">*</span>
+                  {t.fullNameLabel} <span className="text-red-700">*</span>
                 </label>
                 <input
                   id="booking-fullName"
@@ -356,7 +354,7 @@ export default function BookingForm({
                   htmlFor="booking-contactNumber"
                   className="block text-xs font-bold text-zinc-950"
                 >
-                  Contact Number <span className="text-red-700">*</span>
+                  {t.contactNumberLabel} <span className="text-red-700">*</span>
                 </label>
                 <input
                   id="booking-contactNumber"
@@ -383,7 +381,7 @@ export default function BookingForm({
                   htmlFor="booking-email"
                   className="block text-xs font-bold text-zinc-950"
                 >
-                  Email Address <span className="text-red-700">*</span>
+                  {t.emailLabel} <span className="text-red-700">*</span>
                 </label>
                 <input
                   id="booking-email"
@@ -410,7 +408,7 @@ export default function BookingForm({
           {/* 02. Vehicle, Trip Type, Passengers */}
           <fieldset className="space-y-4 pt-6 border-t-2 border-zinc-300">
             <legend className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-950 bg-white px-2">
-              02. Vehicle Category &amp; Trip Type
+              {t.tripDetails}
             </legend>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               <div className="space-y-1.5">
@@ -418,7 +416,7 @@ export default function BookingForm({
                   htmlFor="booking-vehicleCategory"
                   className="block text-xs font-bold text-zinc-950"
                 >
-                  Preferred Vehicle Category{" "}
+                  {t.vehicleCategoryLabel}{" "}
                   <span className="text-red-700">*</span>
                 </label>
                 <select
@@ -435,7 +433,7 @@ export default function BookingForm({
                       : "border-zinc-400"
                   }`}
                 >
-                  <option value="">Select vehicle category</option>
+                  <option value="">{t.catAllVehicles}</option>
                   {VEHICLE_CATEGORY_OPTIONS.map((option) => (
                     <option key={option} value={option}>
                       {option}
@@ -454,7 +452,7 @@ export default function BookingForm({
                   htmlFor="booking-tripType"
                   className="block text-xs font-bold text-zinc-950"
                 >
-                  Type of Trip <span className="text-red-700">*</span>
+                  {t.tripTypeLabel} <span className="text-red-700">*</span>
                 </label>
                 <select
                   id="booking-tripType"
@@ -468,7 +466,7 @@ export default function BookingForm({
                       : "border-zinc-400"
                   }`}
                 >
-                  <option value="">Select type of trip</option>
+                  <option value="">{t.tripTypeLabel}</option>
                   {TRIP_TYPE_OPTIONS.map((option) => (
                     <option key={option} value={option}>
                       {option}
@@ -485,7 +483,7 @@ export default function BookingForm({
                   htmlFor="booking-passengers"
                   className="block text-xs font-bold text-zinc-950"
                 >
-                  Number of Passengers <span className="text-red-700">*</span>
+                  {t.passengersLabel} <span className="text-red-700">*</span>
                 </label>
                 <input
                   id="booking-passengers"
@@ -512,7 +510,7 @@ export default function BookingForm({
           {/* 03. Schedule, Route & Additional Instructions */}
           <fieldset className="space-y-5 pt-6 border-t-2 border-zinc-300">
             <legend className="text-xs font-bold uppercase tracking-[0.18em] text-zinc-950 bg-white px-2">
-              03. Schedule, Route &amp; Instructions
+              {t.servicePreferences}
             </legend>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div className="space-y-1.5">
@@ -520,7 +518,7 @@ export default function BookingForm({
                   htmlFor="booking-travelDate"
                   className="block text-xs font-bold text-zinc-950"
                 >
-                  Travel Date <span className="text-red-700">*</span>
+                  {t.travelDateLabel} <span className="text-red-700">*</span>
                 </label>
                 <input
                   id="booking-travelDate"
@@ -546,7 +544,7 @@ export default function BookingForm({
                   htmlFor="booking-pickupTime"
                   className="block text-xs font-bold text-zinc-950"
                 >
-                  Preferred Pick-Up Time <span className="text-red-700">*</span>
+                  {t.pickupTimeLabel} <span className="text-red-700">*</span>
                 </label>
                 <input
                   id="booking-pickupTime"
@@ -571,7 +569,7 @@ export default function BookingForm({
                   htmlFor="booking-pickupLocation"
                   className="block text-xs font-bold text-zinc-950"
                 >
-                  Pick-Up Location <span className="text-red-700">*</span>
+                  {t.pickupLocationLabel} <span className="text-red-700">*</span>
                 </label>
                 <input
                   id="booking-pickupLocation"
@@ -601,7 +599,7 @@ export default function BookingForm({
                   htmlFor="booking-destination"
                   className="block text-xs font-bold text-zinc-950"
                 >
-                  Destination / Drop-Off Location{" "}
+                  {t.destinationLabel}{" "}
                   <span className="text-red-700">*</span>
                 </label>
                 <input
@@ -630,7 +628,7 @@ export default function BookingForm({
                 htmlFor="booking-additionalRequests"
                 className="block text-xs font-bold text-zinc-950"
               >
-                Additional Requests / Instructions
+                {t.specialRequestsLabel}
               </label>
               <textarea
                 id="booking-additionalRequests"
@@ -663,7 +661,7 @@ export default function BookingForm({
               type="submit"
               className="group w-full sm:w-auto min-h-12 inline-flex items-center justify-center gap-2 px-6 py-3 bg-zinc-950 text-white text-sm font-semibold rounded-md hover:bg-zinc-800 active:scale-[0.98] transition-all whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <span>Submit Booking Request</span>
+              <span>{t.submitBookingRequest}</span>
               <ArrowRight
                 className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
                 aria-hidden="true"

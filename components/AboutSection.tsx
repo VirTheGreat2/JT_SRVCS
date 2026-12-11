@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { BUSINESS_INFO } from "@/lib/data/business";
 import { AppLink } from "./NavigationContext";
+import { useLanguage } from "./LanguageContext";
 import BrandLogo from "./BrandLogo";
 import BibleVerseSection from "./BibleVerseSection";
 import {
@@ -23,6 +24,8 @@ import {
 } from "./motion/MotionPrimitives";
 
 export default function AboutSection() {
+  const { t } = useLanguage();
+
   return (
     <div className="bg-white">
       {/* Page Hero */}
@@ -37,10 +40,7 @@ export default function AboutSection() {
 
             <h1 className="font-display text-[clamp(2rem,4.5vw,3.4rem)] font-extrabold tracking-tight leading-[1.08] text-balance-head">
               <EditorialLineReveal immediate delay={0.08}>
-                Chauffeured Mobility Built on
-              </EditorialLineReveal>
-              <EditorialLineReveal immediate delay={0.16}>
-                Comfort, Safety &amp; Trust
+                {t.aboutTitle}
               </EditorialLineReveal>
             </h1>
 
@@ -209,7 +209,7 @@ export default function AboutSection() {
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-11 border border-zinc-700 text-white text-xs sm:text-sm font-semibold rounded-md hover:border-white transition-colors whitespace-nowrap"
             >
-              <span>Visit Facebook Page</span>
+              <span>{t.visitFacebookPage}</span>
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </a>
 
@@ -217,7 +217,7 @@ export default function AboutSection() {
               href="/book"
               className="group inline-flex items-center justify-center gap-2 px-5 py-3 min-h-11 bg-white text-zinc-950 text-xs sm:text-sm font-semibold rounded-md hover:bg-zinc-200 active:scale-[0.98] transition-all whitespace-nowrap"
             >
-              <span>Book Now</span>
+              <span>{t.navBookNow}</span>
               <ArrowRight
                 className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
                 aria-hidden="true"

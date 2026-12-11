@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { motion } from "motion/react";
 import { ArrowRight, Phone } from "lucide-react";
 import { BUSINESS_INFO } from "@/lib/data/business";
+import { useLanguage } from "./LanguageContext";
 import {
   FLEET_FILTER_TABS,
   type FleetFilterTab,
@@ -22,6 +23,7 @@ import {
 } from "./motion/MotionPrimitives";
 
 export default function FleetShowroom() {
+  const { t } = useLanguage();
   const [selectedCategory, setSelectedCategory] =
     useState<FleetFilterTab>("All Vehicles");
   const [detailVehicle, setDetailVehicle] = useState<FleetUnitEntry | null>(
@@ -41,13 +43,13 @@ export default function FleetShowroom() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 space-y-5">
           <EditorialReveal immediate>
             <p className="text-xs font-medium tracking-[0.2em] uppercase text-zinc-400">
-              {BUSINESS_INFO.name} · With Professional Driver
+              {BUSINESS_INFO.name} · {t.withProfessionalDriver}
             </p>
           </EditorialReveal>
 
           <h1 className="font-display text-[clamp(2rem,4.5vw,3.4rem)] font-extrabold tracking-tight leading-[1.08] text-balance-head max-w-3xl">
             <EditorialLineReveal immediate delay={0.08}>
-              Executive Fleet &amp; Group Transport
+              {t.fleetTitle}
             </EditorialLineReveal>
             <EditorialLineReveal immediate delay={0.16}>
               Categories Across NCR &amp; Luzon
@@ -58,9 +60,7 @@ export default function FleetShowroom() {
 
           <EditorialReveal immediate delay={0.26}>
             <p className="text-sm sm:text-base text-zinc-300 max-w-2xl leading-relaxed">
-              Browse sedans, MPVs, highroof vans, executive VIP vans, SUVs,
-              Coasters, and buses serving {BUSINESS_INFO.serviceCoverage}. All
-              rentals are operated with a professional driver.
+              {t.fleetSubtitle}
             </p>
           </EditorialReveal>
         </div>
@@ -187,7 +187,7 @@ export default function FleetShowroom() {
               href="/book"
               className="group inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-11 bg-zinc-950 text-white text-xs sm:text-sm font-semibold rounded-md hover:bg-zinc-800 active:scale-[0.98] transition-all whitespace-nowrap"
             >
-              <span>Request a Quote</span>
+              <span>{t.navBookNow}</span>
               <ArrowRight
                 className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
                 aria-hidden="true"

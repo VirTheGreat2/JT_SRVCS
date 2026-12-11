@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ArrowRight, ShieldCheck, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import type { FleetUnitEntry } from "@/lib/data/fleet";
+import { useLanguage } from "./LanguageContext";
 import { useBookingNavigation } from "./InquiryContext";
 import { getFleetVisualAsset } from "./fleetImages";
 import { LUXURY_EASE, useDeviceMotionTier } from "./motion/MotionPrimitives";
@@ -18,6 +19,7 @@ export default function VehicleDetailModal({
   vehicle,
   onClose,
 }: VehicleDetailModalProps) {
+  const { t } = useLanguage();
   const { goToBooking } = useBookingNavigation();
   const motionCfg = useDeviceMotionTier();
 
@@ -66,8 +68,7 @@ export default function VehicleDetailModal({
             <div className="px-5 sm:px-6 py-4 bg-zinc-950 text-white flex items-start justify-between gap-4 shrink-0">
               <div className="space-y-1">
                 <p className="text-xs text-zinc-400">
-                  {vehicle.primaryCategory} · Car &amp; Van Rental with
-                  Professional Driver
+                  {vehicle.primaryCategory} · {t.withProfessionalDriver}
                 </p>
                 <h2
                   id="vehicle-detail-title"
@@ -122,7 +123,7 @@ export default function VehicleDetailModal({
                   </div>
 
                   <div className="py-3 flex justify-between gap-4">
-                    <dt className="text-zinc-500">Seating Capacity</dt>
+                    <dt className="text-zinc-500">{t.seatingCapacityLabel}</dt>
                     <dd className="font-medium text-zinc-950 font-mono-tabular text-right">
                       {vehicle.seatingCapacity ?? "Confirmed upon inquiry"}
                     </dd>
@@ -130,7 +131,7 @@ export default function VehicleDetailModal({
 
                   {vehicle.interiorFeature && (
                     <div className="py-3 flex justify-between gap-4">
-                      <dt className="text-zinc-500">Interior Configuration</dt>
+                      <dt className="text-zinc-500">{t.interiorLabel}</dt>
                       <dd className="font-medium text-zinc-950 text-right">
                         {vehicle.interiorFeature}
                       </dd>
@@ -139,7 +140,7 @@ export default function VehicleDetailModal({
 
                   {vehicle.colorsAvailable && (
                     <div className="py-3 flex justify-between gap-4">
-                      <dt className="text-zinc-500">Available Colors</dt>
+                      <dt className="text-zinc-500">{t.colorLabel}</dt>
                       <dd className="font-medium text-zinc-950 text-right">
                         {vehicle.colorsAvailable.map((c) => c.label).join(" · ")}
                       </dd>
@@ -147,13 +148,13 @@ export default function VehicleDetailModal({
                   )}
 
                   <div className="py-3 flex justify-between gap-4">
-                    <dt className="text-zinc-500">Service Mode</dt>
+                    <dt className="text-zinc-500">{t.driverIncludedLabel}</dt>
                     <dd className="font-semibold text-zinc-950 text-right inline-flex items-center gap-1.5">
                       <ShieldCheck
                         className="w-4 h-4 text-zinc-700"
                         aria-hidden="true"
                       />
-                      <span>With Professional Driver</span>
+                      <span>{t.driverIncludedValue}</span>
                     </dd>
                   </div>
                 </dl>
@@ -161,7 +162,7 @@ export default function VehicleDetailModal({
                 {vehicle.notes.length > 0 && (
                   <div className="bg-zinc-50 border border-zinc-200 p-4 space-y-1.5">
                     <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
-                      Unit &amp; Confirmation Notes
+                      {t.importantNotesTitle}
                     </p>
                     <ul className="space-y-1 text-xs text-zinc-600 list-disc pl-4">
                       {vehicle.notes.map((note) => (
@@ -189,7 +190,7 @@ export default function VehicleDetailModal({
                 }}
                 className="group inline-flex items-center justify-center gap-2 px-5 py-3 min-h-11 bg-zinc-950 text-white text-xs font-semibold rounded-md hover:bg-zinc-800 active:scale-[0.98] transition-all whitespace-nowrap shrink-0 cursor-pointer"
               >
-                <span>Request a Quote</span>
+                <span>{t.bookThisVehicle}</span>
                 <ArrowRight
                   className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1"
                   aria-hidden="true"

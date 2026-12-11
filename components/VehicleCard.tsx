@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion } from "motion/react";
 import { ArrowRight, ShieldCheck, Users } from "lucide-react";
 import type { FleetUnitEntry } from "@/lib/data/fleet";
+import { useLanguage } from "./LanguageContext";
 import { useBookingNavigation } from "./InquiryContext";
 import { getFleetVisualAsset } from "./fleetImages";
 import {
@@ -24,6 +25,7 @@ export default function VehicleCard({
   onViewDetails,
   index = 0,
 }: VehicleCardProps) {
+  const { t } = useLanguage();
   const { goToBooking } = useBookingNavigation();
   const motionCfg = useDeviceMotionTier();
   const studioAsset = getFleetVisualAsset(vehicle);
@@ -87,7 +89,7 @@ export default function VehicleCard({
         <div className="p-5 sm:p-6 space-y-4">
           <div className="space-y-1.5">
             <p className="text-xs font-medium text-zinc-500">
-              {vehicle.primaryCategory} · With Professional Driver
+              {vehicle.primaryCategory} · {t.withProfessionalDriver}
             </p>
             <h3 className="font-display text-xl font-bold tracking-tight text-zinc-950">
               {vehicle.name}
@@ -110,7 +112,7 @@ export default function VehicleCard({
             <div className="flex items-start justify-between gap-4">
               <dt className="text-zinc-500 shrink-0 inline-flex items-center gap-1">
                 <Users className="w-3.5 h-3.5 text-zinc-400" aria-hidden="true" />
-                <span>Seating Capacity</span>
+                <span>{t.seatingCapacityLabel}</span>
               </dt>
               <dd className="text-right font-medium text-zinc-900 font-mono-tabular">
                 {vehicle.seatingCapacity ?? "Confirmed upon inquiry"}
@@ -119,7 +121,7 @@ export default function VehicleCard({
 
             {vehicle.interiorFeature && (
               <div className="flex items-start justify-between gap-4">
-                <dt className="text-zinc-500 shrink-0">Interior</dt>
+                <dt className="text-zinc-500 shrink-0">{t.interiorLabel}</dt>
                 <dd className="text-right font-medium text-zinc-900">
                   {vehicle.interiorFeature}
                 </dd>
@@ -128,7 +130,7 @@ export default function VehicleCard({
 
             {vehicle.colorsAvailable && vehicle.colorsAvailable.length > 0 && (
               <div className="flex items-center justify-between gap-4">
-                <dt className="text-zinc-500 shrink-0">Colors</dt>
+                <dt className="text-zinc-500 shrink-0">{t.colorLabel}</dt>
                 <dd className="flex items-center gap-3 font-medium text-zinc-900">
                   {vehicle.colorsAvailable.map((color) => (
                     <span
@@ -153,10 +155,10 @@ export default function VehicleCard({
                   className="w-3.5 h-3.5 text-zinc-400"
                   aria-hidden="true"
                 />
-                <span>Driver</span>
+                <span>{t.driverIncludedLabel}</span>
               </dt>
               <dd className="text-right font-semibold text-zinc-950">
-                Professional Driver Included
+                {t.driverIncludedValue}
               </dd>
             </div>
           </dl>
@@ -171,7 +173,7 @@ export default function VehicleCard({
             onClick={() => onViewDetails(vehicle)}
             className="text-xs font-semibold text-zinc-700 hover:text-zinc-950 editorial-link py-2 min-h-10 transition-colors whitespace-nowrap cursor-pointer"
           >
-            View Details
+            {t.viewDetails}
           </button>
         ) : (
           <span />
@@ -184,8 +186,8 @@ export default function VehicleCard({
         >
           <span>
             {vehicle.isGeneralCategoryInquiry
-              ? "Contact for Availability"
-              : "Request a Quote"}
+              ? t.navInquireNow
+              : t.navBookNow}
           </span>
           <ArrowRight
             className="w-3.5 h-3.5 transition-transform duration-200 group-hover/btn:translate-x-1"

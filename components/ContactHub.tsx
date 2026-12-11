@@ -17,6 +17,7 @@ import {
   OWNER_VERIFICATION_ITEMS,
 } from "@/lib/data/business";
 import { AppLink } from "./NavigationContext";
+import { useLanguage } from "./LanguageContext";
 import BrandLogo from "./BrandLogo";
 import {
   EditorialLineReveal,
@@ -27,6 +28,7 @@ import {
 } from "./motion/MotionPrimitives";
 
 export default function ContactHub() {
+  const { t } = useLanguage();
   const motionCfg = useDeviceMotionTier();
 
   return (
@@ -42,10 +44,7 @@ export default function ContactHub() {
 
           <h1 className="font-display text-[clamp(2rem,4.5vw,3.4rem)] font-extrabold tracking-tight leading-[1.08] text-balance-head max-w-3xl">
             <EditorialLineReveal immediate delay={0.08}>
-              Contact Our Dispatch &amp;
-            </EditorialLineReveal>
-            <EditorialLineReveal immediate delay={0.16}>
-              Booking Desk
+              {t.footerContactUs}
             </EditorialLineReveal>
           </h1>
 

@@ -1,12 +1,13 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { ArrowRight, ArrowUpRight, Mail, Menu, Phone, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Globe, Mail, Menu, Phone, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { BUSINESS_INFO } from "@/lib/data/business";
 import { AppLink, useAppNavigation } from "./NavigationContext";
 import BrandLogo from "./BrandLogo";
 import MotionPreferenceSelector from "./MotionPreferenceSelector";
+import { useLanguage } from "./LanguageContext";
 import {
   LUXURY_EASE,
   MagneticAction,
@@ -14,19 +15,22 @@ import {
   useDeviceMotionTier,
 } from "./motion/MotionPrimitives";
 
-const NAV_LINKS = [
-  { href: "/", label: "Home", index: "01" },
-  { href: "/fleet", label: "Our Fleet", index: "02" },
-  { href: "/services", label: "Our Services", index: "03" },
-  { href: "/about", label: "About Us", index: "04" },
-  { href: "/contact", label: "Contact", index: "05" },
-];
-
 export default function Navbar() {
   const { pathname } = useAppNavigation();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const motionCfg = useDeviceMotionTier();
+  const { t, language, openLanguageModal, languages } = useLanguage();
+
+  const currentLangObj = languages.find((l) => l.code === language) || languages[0];
+
+  const navLinks = [
+    { href: "/", label: t.navHome, index: "01" },
+    { href: "/fleet", label: t.navFleet, index: "02" },
+    { href: "/services", label: t.navServices, index: "03" },
+    { href: "/about", label: t.navAbout, index: "04" },
+    { href: "/contact", label: t.navContact, index: "05" },
+  ];
 
   useEffect(() => {
     const onScroll = () => {
@@ -92,7 +96,7 @@ export default function Navbar() {
             aria-label="Primary navigation"
             className="hidden md:flex items-center gap-6 lg:gap-8"
           >
-            {NAV_LINKS.map((item) => {
+            {navLinks.map((item) => {
               const active = isActive(item.href);
               return (
                 <AppLink
@@ -119,13 +123,28 @@ export default function Navbar() {
           </nav>
 
           {/* Zone 3: Single Primary Action & Mobile Drawer Trigger */}
-          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            {/* Language Selector Trigger */}
+            <button
+              type="button"
+              onClick={openLanguageModal}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-2 border border-zinc-200 bg-white text-zinc-950 text-xs sm:text-sm font-semibold rounded-md hover:border-zinc-950 hover:bg-zinc-50 active:scale-95 transition-all shrink-0 cursor-pointer"
+              title={t.navSelectLanguage}
+              aria-label={t.navSelectLanguage}
+            >
+              <Globe className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-zinc-600" />
+              <span className="text-sm">{currentLangObj?.flag}</span>
+              <span className="hidden lg:inline text-xs font-semibold text-zinc-800">
+                {currentLangObj?.label}
+              </span>
+            </button>
+
             <MagneticAction strength={4} className="hidden sm:inline-block">
               <AppLink
                 href="/book"
                 className="group inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 bg-zinc-950 text-white text-xs sm:text-sm font-semibold tracking-tight rounded-md hover:bg-zinc-800 active:scale-[0.98] transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950"
               >
-                <span>Book Now</span>
+                <span>{t.navBookNow}</span>
                 <ArrowRight
                   className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5"
                   aria-hidden="true"
@@ -137,9 +156,9 @@ export default function Navbar() {
             <AppLink
               href="/book"
               onClick={() => setMobileOpen(false)}
-              className="sm:hidden inline-flex items-center gap-1.5 px-3.5 py-2 min-h-10 bg-zinc-950 text-white text-xs font-semibold rounded-md active:scale-[0.97] transition-transform whitespace-nowrap shrink-0"
+              className="sm:hidden inline-flex items-center gap-1.5 px-3 py-2 min-h-10 bg-zinc-950 text-white text-xs font-semibold rounded-md active:scale-[0.97] transition-transform whitespace-nowrap shrink-0"
             >
-              <span>Book Now</span>
+              <span>{t.navBookNow}</span>
             </AppLink>
 
             <button
@@ -197,7 +216,7 @@ export default function Navbar() {
                 Navigation · {BUSINESS_INFO.serviceCoverage}
               </p>
 
-              {NAV_LINKS.map((item, idx) => {
+              {navLinks.map((item, idx) => {
                 const active = isActive(item.href);
                 return (
                   <motion.div
@@ -252,14 +271,31 @@ export default function Navbar() {
                   delay: 0.28,
                   ease: LUXURY_EASE,
                 }}
-                className="pt-5"
+                className="pt-5 space-y-2.5"
               >
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    openLanguageModal();
+                  }}
+                  className="w-full flex items-center justify-between px-4 py-3 bg-zinc-900 border border-zinc-800 text-white rounded-md hover:bg-zinc-800 transition-colors"
+                >
+                  <div className="flex items-center gap-2.5 text-xs font-semibold">
+                    <Globe className="w-4 h-4 text-zinc-400" />
+                    <span>{t.navSelectLanguage}</span>
+                  </div>
+                  <div className="flex items-center gap-1.5 text-xs text-zinc-300">
+                    <span>{currentLangObj?.flag} {currentLangObj?.nativeName}</span>
+                  </div>
+                </button>
+
                 <AppLink
                   href="/book"
                   onClick={() => setMobileOpen(false)}
                   className="w-full min-h-12 inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-white text-zinc-950 text-sm font-semibold rounded-md active:scale-[0.98] transition-transform"
                 >
-                  <span>Book Now · Request a Quote</span>
+                  <span>{t.navBookNow}</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </AppLink>
               </motion.div>

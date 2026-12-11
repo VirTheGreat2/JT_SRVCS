@@ -5,6 +5,8 @@ import "./globals.css";
 import { BUSINESS_INFO } from "@/lib/data/business";
 import { InquiryProvider } from "@/components/InquiryContext";
 import { NavigationProvider } from "@/components/NavigationContext";
+import { LanguageProvider } from "@/components/LanguageContext";
+import LanguageModal from "@/components/LanguageModal";
 import AppExperience from "@/components/AppExperience";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -93,15 +95,18 @@ export default function RootLayout({
         />
         <MotionPreferenceProvider>
           <Suspense fallback={null}>
-            <NavigationProvider>
-              <InquiryProvider>
-                <Navbar />
-                <main className="flex-1">
-                  <AppExperience fallbackChildren={children} />
-                </main>
-                <Footer />
-              </InquiryProvider>
-            </NavigationProvider>
+            <LanguageProvider>
+              <NavigationProvider>
+                <InquiryProvider>
+                  <Navbar />
+                  <main className="flex-1">
+                    <AppExperience fallbackChildren={children} />
+                  </main>
+                  <Footer />
+                  <LanguageModal />
+                </InquiryProvider>
+              </NavigationProvider>
+            </LanguageProvider>
           </Suspense>
         </MotionPreferenceProvider>
       </body>

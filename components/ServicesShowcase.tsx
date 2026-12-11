@@ -20,6 +20,7 @@ import {
   type ServiceIconName,
 } from "@/lib/data/services";
 import { useBookingNavigation } from "./InquiryContext";
+import { useLanguage } from "./LanguageContext";
 import { AppLink } from "./NavigationContext";
 import {
   EditorialLineReveal,
@@ -53,6 +54,7 @@ function ServiceIcon({ name }: { name: ServiceIconName }) {
 }
 
 export default function ServicesShowcase() {
+  const { t } = useLanguage();
   const { goToBooking } = useBookingNavigation();
   const motionCfg = useDeviceMotionTier();
 
@@ -70,10 +72,7 @@ export default function ServicesShowcase() {
 
           <h1 className="font-display text-[clamp(2rem,4.5vw,3.4rem)] font-extrabold tracking-tight leading-[1.08] text-balance-head max-w-3xl">
             <EditorialLineReveal immediate delay={0.08}>
-              Chauffeured Transport Services
-            </EditorialLineReveal>
-            <EditorialLineReveal immediate delay={0.16}>
-              for Every Journey
+              {t.servicesTitle}
             </EditorialLineReveal>
           </h1>
 
@@ -81,9 +80,7 @@ export default function ServicesShowcase() {
 
           <EditorialReveal immediate delay={0.26}>
             <p className="text-sm sm:text-base text-zinc-300 max-w-2xl leading-relaxed">
-              All eight core services include a professional driver—serving
-              individuals, families, corporate teams, and special occasions
-              across Metro Manila (NCR) and Luzon.
+              {t.servicesSubtitle}
             </p>
           </EditorialReveal>
         </div>

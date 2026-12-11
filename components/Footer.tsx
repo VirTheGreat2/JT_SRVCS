@@ -1,8 +1,9 @@
 "use client";
 
 import React from "react";
-import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Globe, Mail, MapPin, Phone } from "lucide-react";
 import { BUSINESS_INFO } from "@/lib/data/business";
+import { useLanguage } from "./LanguageContext";
 import { AppLink } from "./NavigationContext";
 import BrandLogo from "./BrandLogo";
 import MotionPreferenceSelector from "./MotionPreferenceSelector";
@@ -13,6 +14,18 @@ import {
 } from "./motion/MotionPrimitives";
 
 export default function Footer() {
+  const { language, t, openLanguageModal, languages } = useLanguage();
+  const currentLang = languages.find((l) => l.code === language) || languages[0];
+
+  const footerNavLinks = [
+    { href: "/", label: t.navHome },
+    { href: "/fleet", label: t.navFleet },
+    { href: "/services", label: t.navServices },
+    { href: "/about", label: t.navAbout },
+    { href: "/book", label: t.navBookNow },
+    { href: "/contact", label: t.navContact },
+  ];
+
   return (
     <>
       <footer className="bg-zinc-950 text-zinc-100 border-t border-zinc-800 overflow-hidden">
@@ -35,7 +48,7 @@ export default function Footer() {
               href="/book"
               className="group inline-flex items-center gap-2.5 px-6 py-3 bg-white text-zinc-950 text-xs sm:text-sm font-semibold rounded-md hover:bg-zinc-200 active:scale-[0.98] transition-all self-start lg:self-auto whitespace-nowrap"
             >
-              <span>Request a Quote</span>
+              <span>{t.navBookNow}</span>
               <ArrowRight
                 className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
                 aria-hidden="true"
@@ -73,24 +86,17 @@ export default function Footer() {
                   <span>{BUSINESS_INFO.displayedLocations.join(" · ")}</span>
                 </span>
                 <span aria-hidden="true">·</span>
-                <span>Coverage: {BUSINESS_INFO.serviceCoverage}</span>
+                <span>{t.footerCoverage}: {BUSINESS_INFO.serviceCoverage}</span>
               </div>
             </EditorialReveal>
 
             {/* Navigation Column */}
             <EditorialReveal delay={0.08} className="lg:col-span-2 space-y-3">
               <h2 className="text-xs font-semibold uppercase tracking-widest text-zinc-400">
-                Navigation
+                {t.footerQuickLinks}
               </h2>
               <ul className="space-y-2.5 text-sm">
-                {[
-                  { href: "/", label: "Home" },
-                  { href: "/fleet", label: "Our Fleet" },
-                  { href: "/services", label: "Our Services" },
-                  { href: "/about", label: "About Us" },
-                  { href: "/book", label: "Book Now" },
-                  { href: "/contact", label: "Contact" },
-                ].map((link) => (
+                {footerNavLinks.map((link) => (
                   <li key={link.href}>
                     <AppLink
                       href={link.href}
@@ -106,7 +112,7 @@ export default function Footer() {
             {/* Services Column */}
             <EditorialReveal delay={0.12} className="lg:col-span-2 space-y-3">
               <h2 className="text-xs font-semibold uppercase tracking-widest text-zinc-400">
-                Fleet &amp; Trips
+                {t.navServices}
               </h2>
               <ul className="space-y-2.5 text-sm text-zinc-300">
                 <li>
@@ -138,7 +144,7 @@ export default function Footer() {
                     href="/services"
                     className="hover:text-white transition-colors editorial-link"
                   >
-                    Corporate &amp; Transfers
+                    {t.corporateTravel}
                   </AppLink>
                 </li>
                 <li>
@@ -146,7 +152,7 @@ export default function Footer() {
                     href="/services"
                     className="hover:text-white transition-colors editorial-link"
                   >
-                    Bridal Car Service
+                    {t.eventsDelegations}
                   </AppLink>
                 </li>
               </ul>
@@ -155,7 +161,7 @@ export default function Footer() {
             {/* Contact Column */}
             <EditorialReveal delay={0.16} className="lg:col-span-3 space-y-3">
               <h2 className="text-xs font-semibold uppercase tracking-widest text-zinc-400">
-                Direct Contact
+                {t.footerContactUs}
               </h2>
 
               <div className="space-y-2.5 text-sm">
@@ -210,8 +216,16 @@ export default function Footer() {
             </EditorialReveal>
           </div>
 
-          <div className="mt-12">
+          <div className="mt-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-6 border-t border-zinc-800">
             <MotionPreferenceSelector variant="footer" />
+            <button
+              type="button"
+              onClick={openLanguageModal}
+              className="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-zinc-300 border border-zinc-700 rounded bg-zinc-900/80 hover:bg-zinc-800 hover:text-white transition-colors"
+            >
+              <Globe className="w-3.5 h-3.5 text-amber-400" />
+              <span>Language: {currentLang.flag} {currentLang.label}</span>
+            </button>
           </div>
 
           <ExpandingRule className="bg-zinc-800 my-6" />

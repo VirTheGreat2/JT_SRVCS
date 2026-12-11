@@ -5,6 +5,7 @@ import { FileCheck2, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { BUSINESS_INFO } from "@/lib/data/business";
 import { useAppNavigation } from "./NavigationContext";
 import { useBookingNavigation } from "./InquiryContext";
+import { useLanguage } from "./LanguageContext";
 import BookingForm from "./BookingForm";
 import {
   EditorialLineReveal,
@@ -13,6 +14,7 @@ import {
 } from "./motion/MotionPrimitives";
 
 export default function BookPageClient() {
+  const { t } = useLanguage();
   const { searchParams } = useAppNavigation();
   const { preset, presetVersion } = useBookingNavigation();
 
@@ -38,10 +40,7 @@ export default function BookPageClient() {
 
           <h1 className="font-display text-[clamp(2rem,4.5vw,3.4rem)] font-extrabold tracking-tight leading-[1.08] text-balance-head max-w-3xl">
             <EditorialLineReveal immediate delay={0.08}>
-              Request a Quote or Book With a
-            </EditorialLineReveal>
-            <EditorialLineReveal immediate delay={0.16}>
-              Professional Driver
+              {t.bookingFormTitle}
             </EditorialLineReveal>
           </h1>
 
@@ -49,9 +48,7 @@ export default function BookPageClient() {
 
           <EditorialReveal immediate delay={0.26}>
             <p className="text-sm sm:text-base text-zinc-300 max-w-2xl leading-relaxed">
-              Submit your trip schedule, passenger count, and preferred vehicle
-              category. All submissions are processed as Booking Requests
-              pending direct confirmation from {BUSINESS_INFO.name}.
+              {t.bookingFormSubtitle}
             </p>
           </EditorialReveal>
         </div>
