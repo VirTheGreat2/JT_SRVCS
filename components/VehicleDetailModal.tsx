@@ -170,10 +170,10 @@ export default function VehicleDetailModal({
 
                 {vehicle.notes.length > 0 && (
                   <div className="bg-zinc-50 border border-zinc-200 p-4 space-y-1.5">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-zinc-800">
                       {t.importantNotesTitle}
                     </p>
-                    <ul className="space-y-1 text-xs text-zinc-600 list-disc pl-4">
+                    <ul className="space-y-1 text-xs text-zinc-800 list-disc pl-4">
                       {vehicle.notes.map((note) => (
                         <li key={note}>{note}</li>
                       ))}

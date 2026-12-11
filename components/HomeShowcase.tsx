@@ -218,15 +218,11 @@ export default function HomeShowcase() {
                   />
                 </ParallaxFrame>
 
-                {/* Measured Dark Edge Scrim + Corner Caption */}
+                {/* Measured Dark Edge Scrim */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-zinc-950/80 via-zinc-950/30 to-transparent"
                 />
-                <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between text-[11px] text-zinc-300 font-mono-tabular">
-                  <span>JT Srvcs. Executive Cockpit</span>
-                  <span>Driver Included</span>
-                </div>
               </ClipImageReveal>
             </div>
           </div>
