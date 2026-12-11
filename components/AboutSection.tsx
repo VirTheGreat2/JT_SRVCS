@@ -111,17 +111,6 @@ export default function AboutSection() {
                 driver across {BUSINESS_INFO.serviceCoverage}.
               </p>
             </EditorialReveal>
-
-            <EditorialReveal delay={0.16}>
-              <blockquote className="p-5 sm:p-6 bg-zinc-50 border border-zinc-200 space-y-1.5">
-                <p className="font-display text-base sm:text-lg font-medium italic text-zinc-900">
-                  &ldquo;{BUSINESS_INFO.quotation}&rdquo;
-                </p>
-                <footer className="text-xs text-zinc-500">
-                  Juan Transport Services Official Motto
-                </footer>
-              </blockquote>
-            </EditorialReveal>
           </div>
         </div>
 
