@@ -1,13 +1,14 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import { ArrowRight, ShieldCheck, X } from "lucide-react";
+import { ArrowRight, Camera, ShieldCheck, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import type { FleetUnitEntry } from "@/lib/data/fleet";
 import { useLanguage } from "./LanguageContext";
 import { useBookingNavigation } from "./InquiryContext";
-import { getFleetVisualAsset } from "./fleetImages";
+import { getFleetVisualAsset, getActualUnitPhotos } from "./fleetImages";
+import UnitPhotosModal from "./UnitPhotosModal";
 import { LUXURY_EASE, useDeviceMotionTier } from "./motion/MotionPrimitives";
 
 interface VehicleDetailModalProps {
@@ -22,6 +23,7 @@ export default function VehicleDetailModal({
   const { t } = useLanguage();
   const { goToBooking } = useBookingNavigation();
   const motionCfg = useDeviceMotionTier();
+  const [isPhotosOpen, setIsPhotosOpen] = useState(false);
 
   useEffect(() => {
     if (!vehicle) return;
@@ -33,6 +35,7 @@ export default function VehicleDetailModal({
   }, [vehicle, onClose]);
 
   const visualAsset = vehicle ? getFleetVisualAsset(vehicle) : null;
+  const unitPhotos = vehicle ? getActualUnitPhotos(vehicle.id) : null;
 
   return (
     <AnimatePresence>
@@ -107,6 +110,17 @@ export default function VehicleDetailModal({
                 <p className="absolute bottom-3 left-5 text-[11px] font-mono-tabular text-zinc-300">
                   {visualAsset.visualCaption}
                 </p>
+
+                {unitPhotos && unitPhotos.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setIsPhotosOpen(true)}
+                    className="absolute top-3 right-3 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 bg-zinc-950/80 backdrop-blur-xs border border-zinc-700 hover:border-white text-white text-xs font-semibold rounded-md transition-all shadow-md cursor-pointer"
+                  >
+                    <Camera className="w-3.5 h-3.5 text-zinc-300" aria-hidden="true" />
+                    <span>{t.actualUnitPhotos}</span>
+                  </button>
+                )}
               </div>
 
               <div className="p-5 sm:p-6 space-y-5">
@@ -185,10 +199,22 @@ export default function VehicleDetailModal({
 
             {/* Footer */}
             <div className="px-5 sm:px-6 py-4 border-t border-zinc-200 bg-zinc-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
-              <p className="text-xs text-zinc-500">
-                Exact unit plate, driver details &amp; rates are confirmed
-                directly upon quote request.
-              </p>
+              <div className="flex flex-wrap items-center gap-3">
+                {unitPhotos && unitPhotos.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setIsPhotosOpen(true)}
+                    className="inline-flex items-center gap-1.5 px-3 py-2 min-h-11 bg-white border border-zinc-300 text-zinc-900 text-xs font-semibold rounded-md hover:border-zinc-950 hover:bg-zinc-100 active:scale-[0.98] transition-all whitespace-nowrap cursor-pointer shadow-2xs"
+                  >
+                    <Camera className="w-3.5 h-3.5 text-zinc-700" aria-hidden="true" />
+                    <span>{t.actualUnitPhotos}</span>
+                  </button>
+                )}
+                <p className="text-xs text-zinc-500">
+                  Exact unit plate, driver details &amp; rates are confirmed
+                  directly upon quote request.
+                </p>
+              </div>
 
               <button
                 type="button"
@@ -206,6 +232,13 @@ export default function VehicleDetailModal({
                 />
               </button>
             </div>
+
+            <UnitPhotosModal
+              vehicleName={vehicle.name}
+              images={unitPhotos}
+              isOpen={isPhotosOpen}
+              onClose={() => setIsPhotosOpen(false)}
+            />
           </motion.div>
         </motion.div>
       )}

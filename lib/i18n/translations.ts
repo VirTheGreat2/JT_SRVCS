@@ -32,6 +32,7 @@ export interface TranslationDictionary {
 
   // Vehicle Details Modal
   vehicleDetailTitle: string;
+  actualUnitPhotos: string;
   seatingCapacityLabel: string;
   interiorLabel: string;
   colorLabel: string;
@@ -136,6 +137,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
     catPremiumVIP: "Premium/VIP",
 
     vehicleDetailTitle: "Vehicle Details",
+    actualUnitPhotos: "Actual Unit Photos",
     seatingCapacityLabel: "Seating Capacity",
     interiorLabel: "Interior",
     colorLabel: "Color",
@@ -233,6 +235,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
     catPremiumVIP: "高端 VIP 系列",
 
     vehicleDetailTitle: "车辆详细信息",
+    actualUnitPhotos: "实车照片",
     seatingCapacityLabel: "座位数",
     interiorLabel: "内饰配置",
     colorLabel: "车身颜色",
@@ -330,6 +333,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
     catPremiumVIP: "プレミアム/VIP",
 
     vehicleDetailTitle: "车辆詳細",
+    actualUnitPhotos: "実車写真",
     seatingCapacityLabel: "乗车定員",
     interiorLabel: "内装・仕様",
     colorLabel: "ボディカラー",
@@ -427,6 +431,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
     catPremiumVIP: "프리미엄/VIP",
 
     vehicleDetailTitle: "차량 상세 정보",
+    actualUnitPhotos: "실제 차량 사진",
     seatingCapacityLabel: "탑승 인원",
     interiorLabel: "인테리어 사양",
     colorLabel: "차량 색상",
@@ -524,6 +529,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
     catPremiumVIP: "VIP & Premium",
 
     vehicleDetailTitle: "Maklumat Kenderaan",
+    actualUnitPhotos: "Foto Unit Sebenar",
     seatingCapacityLabel: "Kapasiti Tempat Duduk",
     interiorLabel: "Spesifikasi Dalaman",
     colorLabel: "Warna Kenderaan",

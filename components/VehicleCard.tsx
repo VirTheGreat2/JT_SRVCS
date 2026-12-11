@@ -1,13 +1,14 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import { motion } from "motion/react";
-import { ArrowRight, ShieldCheck, Users } from "lucide-react";
+import { ArrowRight, Camera, ShieldCheck, Users } from "lucide-react";
 import type { FleetUnitEntry } from "@/lib/data/fleet";
 import { useLanguage } from "./LanguageContext";
 import { useBookingNavigation } from "./InquiryContext";
-import { getFleetVisualAsset } from "./fleetImages";
+import { getFleetVisualAsset, getActualUnitPhotos } from "./fleetImages";
+import UnitPhotosModal from "./UnitPhotosModal";
 import {
   ClipImageReveal,
   LUXURY_EASE,
@@ -29,6 +30,8 @@ export default function VehicleCard({
   const { goToBooking } = useBookingNavigation();
   const motionCfg = useDeviceMotionTier();
   const studioAsset = getFleetVisualAsset(vehicle);
+  const unitPhotos = getActualUnitPhotos(vehicle.id);
+  const [isPhotosOpen, setIsPhotosOpen] = useState(false);
 
   const handleRequestQuote = () => {
     goToBooking({ vehicleCategory: vehicle.bookingCategoryValue });
@@ -175,18 +178,29 @@ export default function VehicleCard({
       </div>
 
       {/* Footer Actions (Touch-Friendly >= 44px Targets) */}
-      <div className="px-5 sm:px-6 py-4 border-t border-zinc-200 bg-zinc-50/70 flex items-center justify-between gap-4">
-        {onViewDetails ? (
-          <button
-            type="button"
-            onClick={() => onViewDetails(vehicle)}
-            className="text-xs font-semibold text-zinc-700 hover:text-zinc-950 editorial-link py-2 min-h-10 transition-colors whitespace-nowrap cursor-pointer"
-          >
-            {t.viewDetails}
-          </button>
-        ) : (
-          <span />
-        )}
+      <div className="px-5 sm:px-6 py-4 border-t border-zinc-200 bg-zinc-50/70 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          {onViewDetails && (
+            <button
+              type="button"
+              onClick={() => onViewDetails(vehicle)}
+              className="text-xs font-semibold text-zinc-700 hover:text-zinc-950 editorial-link py-2 min-h-10 transition-colors whitespace-nowrap cursor-pointer"
+            >
+              {t.viewDetails}
+            </button>
+          )}
+
+          {unitPhotos && unitPhotos.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setIsPhotosOpen(true)}
+              className="inline-flex items-center gap-1.5 px-3 py-2 min-h-10 bg-white border border-zinc-300 text-zinc-900 text-xs font-semibold rounded-md hover:border-zinc-950 hover:bg-zinc-100 active:scale-[0.98] transition-all whitespace-nowrap cursor-pointer shadow-2xs"
+            >
+              <Camera className="w-3.5 h-3.5 text-zinc-700" aria-hidden="true" />
+              <span>{t.actualUnitPhotos}</span>
+            </button>
+          )}
+        </div>
 
         <button
           type="button"
@@ -204,6 +218,13 @@ export default function VehicleCard({
           />
         </button>
       </div>
+
+      <UnitPhotosModal
+        vehicleName={vehicle.name}
+        images={unitPhotos}
+        isOpen={isPhotosOpen}
+        onClose={() => setIsPhotosOpen(false)}
+      />
     </motion.article>
   );
 }
