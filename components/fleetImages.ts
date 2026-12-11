@@ -4,6 +4,8 @@ import fleetMpvImg from "@/src/assets/images/Toyota Innova and Avanza Studio Sho
 import fleetGrandiaImg from "@/src/assets/images/Toyota Hiace Studio Showcase.png";
 import fleetAlphardImg from "@/src/assets/images/a_polished_high_end_automotive_studio_shot_a_bla.png";
 import fleetSuperGrandiaImg from "@/src/assets/images/Black Toyota Hiace in Cinematic Studio.png";
+import fleetCoasterImg from "@/src/assets/images/coaster.png";
+import fleetBusImg from "@/src/assets/images/bus.png";
 import type { FleetUnitEntry } from "@/lib/data/fleet";
 
 export interface FleetVisualAsset {
@@ -38,6 +40,16 @@ const ASSETS_BY_ID: Record<string, FleetVisualAsset> = {
     alt: "Black Toyota Alphard Executive Lounge — Juan Transport Services",
     visualCaption: "VIP Executive Lounge (6–8 Seaters)",
   },
+  "tourist-coaster": {
+    src: fleetCoasterImg,
+    alt: "Tourist Coaster — Juan Transport Services",
+    visualCaption: "Tourist Coaster (22–29 Seaters)",
+  },
+  "tourist-bus": {
+    src: fleetBusImg,
+    alt: "Tourist Bus — Juan Transport Services",
+    visualCaption: "Tourist Bus (45–49 Seaters)",
+  },
   "suv-category": {
     src: fleetAlphardImg,
     alt: "Executive SUV Class — Juan Transport Services",
@@ -54,14 +66,14 @@ const ASSETS_BY_ID: Record<string, FleetVisualAsset> = {
     visualCaption: "VIP Van Class",
   },
   "coaster-category": {
-    src: fleetGrandiaImg,
+    src: fleetCoasterImg,
     alt: "Charter Coaster Class — Juan Transport Services",
-    visualCaption: "Charter Coaster Class",
+    visualCaption: "Charter Coaster Class (22–29 Seaters)",
   },
   "bus-category": {
-    src: fleetGrandiaImg,
+    src: fleetBusImg,
     alt: "Charter Bus & Group Coach — Juan Transport Services",
-    visualCaption: "Charter Bus & Group Coach",
+    visualCaption: "Charter Bus & Group Coach (45–49 Seaters)",
   },
 };
 

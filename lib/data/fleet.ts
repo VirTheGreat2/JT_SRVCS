@@ -1,13 +1,13 @@
 export type FleetFilterTab =
   | "All Vehicles"
-  | "Sedan"
-  | "MPV"
-  | "SUV"
-  | "Van"
   | "VIP Van"
-  | "Premium/VIP"
+  | "Van"
+  | "MPV"
+  | "Sedan"
   | "Coaster"
-  | "Bus";
+  | "Bus"
+  | "SUV"
+  | "Premium/VIP";
 
 export interface VehicleColorOption {
   label: string;
@@ -23,6 +23,7 @@ export interface FleetUnitEntry {
   modelsListed: string[];
   seatingCapacity: string | null;
   interiorFeature: string | null;
+  others?: string | null;
   colorsAvailable?: VehicleColorOption[];
   driverIncluded: true;
   summary: string;
@@ -47,19 +48,10 @@ export const FLEET_FILTER_TABS: Array<{
       "Complete lineup of chauffeured vehicles and group transport categories.",
   },
   {
-    id: "Sedan",
-    label: "Sedan",
-    description: "1–4 seaters for executive commutes, airport runs, and city travel.",
-  },
-  {
-    id: "MPV",
-    label: "MPV",
-    description: "6–7 seaters balancing passenger space and everyday versatility.",
-  },
-  {
-    id: "SUV",
-    label: "SUV",
-    description: "Executive SUV category available with a professional driver.",
+    id: "VIP Van",
+    label: "VIP Van",
+    description:
+      "Executive vans including the Toyota Alphard Executive Lounge and Toyota Hiace Super Grandia Elite.",
   },
   {
     id: "Van",
@@ -67,15 +59,14 @@ export const FLEET_FILTER_TABS: Array<{
     description: "Group transport including the 14-seater Toyota Grandia Tourer.",
   },
   {
-    id: "VIP Van",
-    label: "VIP Van",
-    description:
-      "Executive vans including the Toyota Alphard Executive Lounge and Toyota Hiace Super Grandia Elite.",
+    id: "MPV",
+    label: "MPV",
+    description: "6–7 seaters balancing passenger space and everyday versatility.",
   },
   {
-    id: "Premium/VIP",
-    label: "Premium/VIP",
-    description: "Flagship executive lounge transport for VIP guests and bridal events.",
+    id: "Sedan",
+    label: "Sedan",
+    description: "1–4 seaters for executive commutes, airport runs, and city travel.",
   },
   {
     id: "Coaster",
@@ -251,6 +242,42 @@ export const FLEET_ENTRIES: FleetUnitEntry[] = [
     photoPath: null,
   },
   {
+    id: "tourist-coaster",
+    name: "Tourist Coaster",
+    primaryCategory: "Coaster",
+    filterCategories: ["Coaster"],
+    bookingCategoryValue: "Coaster",
+    modelsListed: ["Tourist Coaster"],
+    seatingCapacity: "22–29 Seaters",
+    interiorFeature: "Standard – Tourist Coach Design",
+    others: "Available for group tours, corporate shuttles, and out-of-town trips.",
+    driverIncluded: true,
+    summary:
+      "Mid-capacity group transport for company events, team building trips, and coordinated multi-day group tours.",
+    notes: ["Reference image only — not the actual unit."],
+    isGeneralCategoryInquiry: false,
+    featuredOnHome: true,
+    photoPath: null,
+  },
+  {
+    id: "tourist-bus",
+    name: "Tourist Bus",
+    primaryCategory: "Bus",
+    filterCategories: ["Bus"],
+    bookingCategoryValue: "Bus",
+    modelsListed: ["Tourist Bus"],
+    seatingCapacity: "45–49 Seaters",
+    interiorFeature: "Full-Size Air-Conditioned Tourist Coach",
+    others: "Available for large group tours, company outings, and provincial charters.",
+    driverIncluded: true,
+    summary:
+      "Full-scale group charter transport for large corporate outings, seminars, conferences, and organized Luzon group excursions.",
+    notes: ["Reference image only — not the actual unit."],
+    isGeneralCategoryInquiry: false,
+    featuredOnHome: true,
+    photoPath: null,
+  },
+  {
     id: "coaster-category",
     name: "Coaster",
     primaryCategory: "Coaster",
@@ -266,7 +293,7 @@ export const FLEET_ENTRIES: FleetUnitEntry[] = [
       "Contact us for available Coaster seating capacity, route eligibility, and schedule quotes.",
     ],
     isGeneralCategoryInquiry: true,
-    featuredOnHome: true,
+    featuredOnHome: false,
     photoPath: null,
   },
   {
@@ -285,7 +312,7 @@ export const FLEET_ENTRIES: FleetUnitEntry[] = [
       "Contact us for coach specifications, passenger limits, and availability.",
     ],
     isGeneralCategoryInquiry: true,
-    featuredOnHome: true,
+    featuredOnHome: false,
     photoPath: null,
   },
 ];

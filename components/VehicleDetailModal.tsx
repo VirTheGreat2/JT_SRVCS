@@ -138,6 +138,15 @@ export default function VehicleDetailModal({
                     </div>
                   )}
 
+                  {vehicle.others && (
+                    <div className="py-3 flex justify-between gap-4">
+                      <dt className="text-zinc-500">{t.othersLabel}</dt>
+                      <dd className="font-medium text-zinc-950 text-right">
+                        {vehicle.others}
+                      </dd>
+                    </div>
+                  )}
+
                   {vehicle.colorsAvailable && (
                     <div className="py-3 flex justify-between gap-4">
                       <dt className="text-zinc-500">{t.colorLabel}</dt>

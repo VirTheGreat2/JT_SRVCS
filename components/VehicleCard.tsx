@@ -128,6 +128,15 @@ export default function VehicleCard({
               </div>
             )}
 
+            {vehicle.others && (
+              <div className="flex items-start justify-between gap-4">
+                <dt className="text-zinc-500 shrink-0">{t.othersLabel}</dt>
+                <dd className="text-right font-medium text-zinc-900">
+                  {vehicle.others}
+                </dd>
+              </div>
+            )}
+
             {vehicle.colorsAvailable && vehicle.colorsAvailable.length > 0 && (
               <div className="flex items-center justify-between gap-4">
                 <dt className="text-zinc-500 shrink-0">{t.colorLabel}</dt>
