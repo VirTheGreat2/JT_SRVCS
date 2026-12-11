@@ -59,6 +59,11 @@ export const FLEET_FILTER_TABS: Array<{
     description: "Group transport including the 14-seater Toyota Grandia Tourer.",
   },
   {
+    id: "SUV",
+    label: "SUV",
+    description: "Executive SUV transport for comfort across city and provincial routes.",
+  },
+  {
     id: "MPV",
     label: "MPV",
     description: "6–7 seaters balancing passenger space and everyday versatility.",
@@ -180,6 +185,25 @@ export const FLEET_ENTRIES: FleetUnitEntry[] = [
       "Available in White or Black.",
       "Includes a professional driver (seating inclusion confirmed upon inquiry).",
     ],
+    isGeneralCategoryInquiry: false,
+    featuredOnHome: true,
+    photoPath: null,
+  },
+  {
+    id: "tourist-suv",
+    name: "SUV (Sports Utility Vehicle)",
+    primaryCategory: "SUV",
+    filterCategories: ["SUV"],
+    bookingCategoryValue: "SUV",
+    modelsListed: ["Sports Utility Vehicle"],
+    seatingCapacity: "5–7 Seaters",
+    interiorFeature: "Standard – Leather / Premium Cabin Design",
+    others:
+      "Available for executive travel, out-of-town trips, and provincial charters. We provide various SUV models depending on your needs.",
+    driverIncluded: true,
+    summary:
+      "Executive SUV transport category with a professional driver for elevated road comfort across city and provincial Luzon routes.",
+    notes: ["Reference photo only — not the actual unit."],
     isGeneralCategoryInquiry: false,
     featuredOnHome: true,
     photoPath: null,

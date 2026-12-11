@@ -36,6 +36,31 @@ export default function FleetShowroom() {
     (tab) => tab.id === selectedCategory
   );
 
+  const getTabLabel = (id: FleetFilterTab, fallback: string) => {
+    switch (id) {
+      case "All Vehicles":
+        return t.catAllVehicles;
+      case "VIP Van":
+        return t.catVIPVan;
+      case "Van":
+        return t.catVan;
+      case "SUV":
+        return t.catSUV;
+      case "MPV":
+        return t.catMPV;
+      case "Sedan":
+        return t.catSedan;
+      case "Coaster":
+        return t.catCoaster;
+      case "Bus":
+        return t.catBus;
+      case "Premium/VIP":
+        return t.catPremiumVIP;
+      default:
+        return fallback;
+    }
+  };
+
   return (
     <div className="bg-white">
       {/* Page Hero */}
@@ -98,7 +123,7 @@ export default function FleetShowroom() {
                     />
                   )}
                   <span className="relative z-10 inline-flex items-center">
-                    <span>{tab.label}</span>
+                    <span>{getTabLabel(tab.id, tab.label)}</span>
                     <span
                       className={`ml-1.5 font-mono-tabular text-[11px] ${
                         active ? "text-zinc-300" : "text-zinc-500"

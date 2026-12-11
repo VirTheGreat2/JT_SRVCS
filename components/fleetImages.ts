@@ -6,6 +6,7 @@ import fleetAlphardImg from "@/src/assets/images/a_polished_high_end_automotive_
 import fleetSuperGrandiaImg from "@/src/assets/images/Black Toyota Hiace in Cinematic Studio.png";
 import fleetCoasterImg from "@/src/assets/images/coaster.png";
 import fleetBusImg from "@/src/assets/images/bus.png";
+import fleetSuvImg from "@/src/assets/images/suv.png";
 import type { FleetUnitEntry } from "@/lib/data/fleet";
 
 export interface FleetVisualAsset {
@@ -50,8 +51,13 @@ const ASSETS_BY_ID: Record<string, FleetVisualAsset> = {
     alt: "Tourist Bus — Juan Transport Services",
     visualCaption: "Tourist Bus (45–49 Seaters)",
   },
+  "tourist-suv": {
+    src: fleetSuvImg,
+    alt: "SUV (Sports Utility Vehicle) — Juan Transport Services",
+    visualCaption: "SUV (5–7 Seaters)",
+  },
   "suv-category": {
-    src: fleetAlphardImg,
+    src: fleetSuvImg,
     alt: "Executive SUV Class — Juan Transport Services",
     visualCaption: "Executive SUV Class",
   },
