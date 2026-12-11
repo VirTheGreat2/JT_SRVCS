@@ -190,7 +190,7 @@ export const FLEET_ENTRIES: FleetUnitEntry[] = [
   },
   {
     id: "sedan-cars",
-    name: "Sedan Cars (Mirage G4 / Vios)",
+    name: "Sedan Cars",
     primaryCategory: "Sedan",
     filterCategories: ["Sedan"],
     bookingCategoryValue: "Sedan",
