@@ -33,10 +33,25 @@ export const metadata: Metadata = {
     "Airport and Hotel Transfers NCR Luzon",
     "Bridal Car Service Laguna Quezon City",
   ],
+  alternates: {
+    canonical: "./",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
     title: "Juan Transport Services | Rent with Confidence",
     description:
       "Car & Van Rental with Professional Driver serving NCR & Luzon. Corporate service, day & multi-day tours, airport transfers, and bridal car transport.",
+    url: siteUrl,
     type: "website",
     locale: "en_PH",
     siteName: "Juan Transport Services",
