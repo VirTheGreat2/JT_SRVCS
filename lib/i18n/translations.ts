@@ -137,7 +137,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
     catPremiumVIP: "Premium/VIP",
 
     vehicleDetailTitle: "Vehicle Details",
-    actualUnitPhotos: "Actual Unit Photos",
+    actualUnitPhotos: "Click here for actual unit photo",
     seatingCapacityLabel: "Seating Capacity",
     interiorLabel: "Interior",
     colorLabel: "Color",
